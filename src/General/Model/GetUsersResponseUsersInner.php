@@ -574,6 +574,7 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
      * Gets first_name
      *
      * @return string|null
+     * @deprecated
      */
     public function getFirstName()
     {
@@ -583,9 +584,10 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets first_name
      *
-     * @param string|null $first_name Имя пользователя
+     * @param string|null $first_name Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
      *
      * @return self
+     * @deprecated
      */
     public function setFirstName($first_name)
     {
@@ -601,6 +603,7 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
      * Gets second_name
      *
      * @return string|null
+     * @deprecated
      */
     public function getSecondName()
     {
@@ -610,9 +613,10 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets second_name
      *
-     * @param string|null $second_name Фамилия пользователя
+     * @param string|null $second_name Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
      *
      * @return self
+     * @deprecated
      */
     public function setSecondName($second_name)
     {
@@ -628,6 +632,7 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
      * Gets patronymic
      *
      * @return string|null
+     * @deprecated
      */
     public function getPatronymic()
     {
@@ -637,9 +642,10 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets patronymic
      *
-     * @param string|null $patronymic Отчество пользователя
+     * @param string|null $patronymic Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
      *
      * @return self
+     * @deprecated
      */
     public function setPatronymic($patronymic)
     {
