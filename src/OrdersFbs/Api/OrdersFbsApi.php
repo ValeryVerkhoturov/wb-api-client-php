@@ -7303,7 +7303,7 @@ class OrdersFbsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbs\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Supply|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices401Response
+     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3SuppliesSupplyIdResponse200|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices401Response
      */
     public function getV3SuppliesSupplyId($supply_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3SuppliesSupplyId'][0])
     {
@@ -7330,7 +7330,7 @@ class OrdersFbsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbs\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Supply|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3SuppliesSupplyIdResponse200|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Error|\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3PassesOffices401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV3SuppliesSupplyIdWithHttpInfo($supply_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3SuppliesSupplyId'][0])
     {
@@ -7361,11 +7361,11 @@ class OrdersFbsApi
 
             switch ($statusCode) {
                 case 200:
-                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Supply' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3SuppliesSupplyIdResponse200' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Supply' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3SuppliesSupplyIdResponse200' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -7383,7 +7383,7 @@ class OrdersFbsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Supply', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3SuppliesSupplyIdResponse200', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -7564,7 +7564,7 @@ class OrdersFbsApi
                 );
             }
 
-            $returnType = '\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Supply';
+            $returnType = '\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3SuppliesSupplyIdResponse200';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -7597,7 +7597,7 @@ class OrdersFbsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Supply',
+                        '\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3SuppliesSupplyIdResponse200',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7707,7 +7707,7 @@ class OrdersFbsApi
      */
     public function getV3SuppliesSupplyIdAsyncWithHttpInfo($supply_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3SuppliesSupplyId'][0])
     {
-        $returnType = '\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\Supply';
+        $returnType = '\ValeryVerkhoturov\WbApiClient\OrdersFbs\Model\GetV3SuppliesSupplyIdResponse200';
         $request = $this->getV3SuppliesSupplyIdRequest($supply_id, $hostIndex, $variables, $contentType);
 
         return $this->client
