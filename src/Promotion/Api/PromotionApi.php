@@ -180,6 +180,15 @@ class PromotionApi
         'postV1CalendarPromotionsUpload' => [
             'application/json',
         ],
+        'postV1MediaCampaignsStats' => [
+            'application/json',
+        ],
+        'postV1MediaCreativesStats' => [
+            'application/json',
+        ],
+        'postV1MediaGroupsStats' => [
+            'application/json',
+        ],
         'postV1NormqueryBids' => [
             'application/json',
         ],
@@ -17674,6 +17683,1770 @@ class PromotionApi
     }
 
     /**
+     * Operation postV1MediaCampaignsStats
+     *
+     * Статистика медиакампаний
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\MediaStatsBaseRequest $media_stats_base_request media_stats_base_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCampaignsStats'] to see the possible values for this operation
+     *
+     * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStatsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     */
+    public function postV1MediaCampaignsStats($media_stats_base_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCampaignsStats'][0])
+    {
+        list($response) = $this->postV1MediaCampaignsStatsWithHttpInfo($media_stats_base_request, $next, $limit, $hostIndex, $variables, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postV1MediaCampaignsStatsWithHttpInfo
+     *
+     * Статистика медиакампаний
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\MediaStatsBaseRequest $media_stats_base_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCampaignsStats'] to see the possible values for this operation
+     *
+     * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStatsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postV1MediaCampaignsStatsWithHttpInfo($media_stats_base_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCampaignsStats'][0])
+    {
+        $request = $this->postV1MediaCampaignsStatsRequest($media_stats_base_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStatsResponse200' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStatsResponse200' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStatsResponse200', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 422:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStatsResponse200';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStatsResponse200',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postV1MediaCampaignsStatsAsync
+     *
+     * Статистика медиакампаний
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\MediaStatsBaseRequest $media_stats_base_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCampaignsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaCampaignsStatsAsync($media_stats_base_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCampaignsStats'][0])
+    {
+        return $this->postV1MediaCampaignsStatsAsyncWithHttpInfo($media_stats_base_request, $next, $limit, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postV1MediaCampaignsStatsAsyncWithHttpInfo
+     *
+     * Статистика медиакампаний
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\MediaStatsBaseRequest $media_stats_base_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCampaignsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaCampaignsStatsAsyncWithHttpInfo($media_stats_base_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCampaignsStats'][0])
+    {
+        $returnType = '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStatsResponse200';
+        $request = $this->postV1MediaCampaignsStatsRequest($media_stats_base_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postV1MediaCampaignsStats'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\MediaStatsBaseRequest $media_stats_base_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCampaignsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postV1MediaCampaignsStatsRequest($media_stats_base_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCampaignsStats'][0])
+    {
+
+        // verify the required parameter 'media_stats_base_request' is set
+        if ($media_stats_base_request === null || (is_array($media_stats_base_request) && count($media_stats_base_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $media_stats_base_request when calling postV1MediaCampaignsStats'
+            );
+        }
+
+        if ($next !== null && strlen($next) > 512) {
+            throw new \InvalidArgumentException('invalid length for "$next" when calling PromotionApi.postV1MediaCampaignsStats, must be smaller than or equal to 512.');
+        }
+
+        if ($limit !== null && $limit > 50) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PromotionApi.postV1MediaCampaignsStats, must be smaller than or equal to 50.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PromotionApi.postV1MediaCampaignsStats, must be bigger than or equal to 1.');
+        }
+
+
+        $resourcePath = '/advert/v1/media/campaigns/stats';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $next,
+            'next', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($media_stats_base_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($media_stats_base_request));
+            } else {
+                $httpBody = $media_stats_base_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForpostV1MediaCampaignsStats();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation postV1MediaCampaignsStats
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForpostV1MediaCampaignsStats(): array
+    {
+        return [
+            [
+                "url" => "https://advert-media-api.wildberries.ru",
+                "description" => "No description provided",
+            ]
+        ];
+    }
+
+    /**
+     * Operation postV1MediaCreativesStats
+     *
+     * Статистика креативов медиакампаний
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsRequest $post_v1_media_creatives_stats_request post_v1_media_creatives_stats_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCreativesStats'] to see the possible values for this operation
+     *
+     * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     */
+    public function postV1MediaCreativesStats($post_v1_media_creatives_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCreativesStats'][0])
+    {
+        list($response) = $this->postV1MediaCreativesStatsWithHttpInfo($post_v1_media_creatives_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postV1MediaCreativesStatsWithHttpInfo
+     *
+     * Статистика креативов медиакампаний
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsRequest $post_v1_media_creatives_stats_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCreativesStats'] to see the possible values for this operation
+     *
+     * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postV1MediaCreativesStatsWithHttpInfo($post_v1_media_creatives_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCreativesStats'][0])
+    {
+        $request = $this->postV1MediaCreativesStatsRequest($post_v1_media_creatives_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsResponse200' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsResponse200' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsResponse200', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 422:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsResponse200';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsResponse200',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postV1MediaCreativesStatsAsync
+     *
+     * Статистика креативов медиакампаний
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsRequest $post_v1_media_creatives_stats_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCreativesStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaCreativesStatsAsync($post_v1_media_creatives_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCreativesStats'][0])
+    {
+        return $this->postV1MediaCreativesStatsAsyncWithHttpInfo($post_v1_media_creatives_stats_request, $next, $limit, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postV1MediaCreativesStatsAsyncWithHttpInfo
+     *
+     * Статистика креативов медиакампаний
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsRequest $post_v1_media_creatives_stats_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCreativesStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaCreativesStatsAsyncWithHttpInfo($post_v1_media_creatives_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCreativesStats'][0])
+    {
+        $returnType = '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsResponse200';
+        $request = $this->postV1MediaCreativesStatsRequest($post_v1_media_creatives_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postV1MediaCreativesStats'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCreativesStatsRequest $post_v1_media_creatives_stats_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCreativesStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postV1MediaCreativesStatsRequest($post_v1_media_creatives_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCreativesStats'][0])
+    {
+
+        // verify the required parameter 'post_v1_media_creatives_stats_request' is set
+        if ($post_v1_media_creatives_stats_request === null || (is_array($post_v1_media_creatives_stats_request) && count($post_v1_media_creatives_stats_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $post_v1_media_creatives_stats_request when calling postV1MediaCreativesStats'
+            );
+        }
+
+        if ($next !== null && strlen($next) > 512) {
+            throw new \InvalidArgumentException('invalid length for "$next" when calling PromotionApi.postV1MediaCreativesStats, must be smaller than or equal to 512.');
+        }
+
+        if ($limit !== null && $limit > 50) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PromotionApi.postV1MediaCreativesStats, must be smaller than or equal to 50.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PromotionApi.postV1MediaCreativesStats, must be bigger than or equal to 1.');
+        }
+
+
+        $resourcePath = '/advert/v1/media/creatives/stats';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $next,
+            'next', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($post_v1_media_creatives_stats_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($post_v1_media_creatives_stats_request));
+            } else {
+                $httpBody = $post_v1_media_creatives_stats_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForpostV1MediaCreativesStats();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation postV1MediaCreativesStats
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForpostV1MediaCreativesStats(): array
+    {
+        return [
+            [
+                "url" => "https://advert-media-api.wildberries.ru",
+                "description" => "No description provided",
+            ]
+        ];
+    }
+
+    /**
+     * Operation postV1MediaGroupsStats
+     *
+     * Статистика групп объявлений
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsRequest $post_v1_media_groups_stats_request post_v1_media_groups_stats_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaGroupsStats'] to see the possible values for this operation
+     *
+     * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     */
+    public function postV1MediaGroupsStats($post_v1_media_groups_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaGroupsStats'][0])
+    {
+        list($response) = $this->postV1MediaGroupsStatsWithHttpInfo($post_v1_media_groups_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postV1MediaGroupsStatsWithHttpInfo
+     *
+     * Статистика групп объявлений
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsRequest $post_v1_media_groups_stats_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaGroupsStats'] to see the possible values for this operation
+     *
+     * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postV1MediaGroupsStatsWithHttpInfo($post_v1_media_groups_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaGroupsStats'][0])
+    {
+        $request = $this->postV1MediaGroupsStatsRequest($post_v1_media_groups_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsResponse200' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsResponse200' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsResponse200', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 422:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsResponse200';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsResponse200',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaCampaignsStats403Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postV1MediaGroupsStatsAsync
+     *
+     * Статистика групп объявлений
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsRequest $post_v1_media_groups_stats_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaGroupsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaGroupsStatsAsync($post_v1_media_groups_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaGroupsStats'][0])
+    {
+        return $this->postV1MediaGroupsStatsAsyncWithHttpInfo($post_v1_media_groups_stats_request, $next, $limit, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postV1MediaGroupsStatsAsyncWithHttpInfo
+     *
+     * Статистика групп объявлений
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsRequest $post_v1_media_groups_stats_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaGroupsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaGroupsStatsAsyncWithHttpInfo($post_v1_media_groups_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaGroupsStats'][0])
+    {
+        $returnType = '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsResponse200';
+        $request = $this->postV1MediaGroupsStatsRequest($post_v1_media_groups_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postV1MediaGroupsStats'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1MediaGroupsStatsRequest $post_v1_media_groups_stats_request (required)
+     * @param  string $next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int $limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaGroupsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postV1MediaGroupsStatsRequest($post_v1_media_groups_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaGroupsStats'][0])
+    {
+
+        // verify the required parameter 'post_v1_media_groups_stats_request' is set
+        if ($post_v1_media_groups_stats_request === null || (is_array($post_v1_media_groups_stats_request) && count($post_v1_media_groups_stats_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $post_v1_media_groups_stats_request when calling postV1MediaGroupsStats'
+            );
+        }
+
+        if ($next !== null && strlen($next) > 512) {
+            throw new \InvalidArgumentException('invalid length for "$next" when calling PromotionApi.postV1MediaGroupsStats, must be smaller than or equal to 512.');
+        }
+
+        if ($limit !== null && $limit > 50) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PromotionApi.postV1MediaGroupsStats, must be smaller than or equal to 50.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling PromotionApi.postV1MediaGroupsStats, must be bigger than or equal to 1.');
+        }
+
+
+        $resourcePath = '/advert/v1/media/groups/stats';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $next,
+            'next', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($post_v1_media_groups_stats_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($post_v1_media_groups_stats_request));
+            } else {
+                $httpBody = $post_v1_media_groups_stats_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForpostV1MediaGroupsStats();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation postV1MediaGroupsStats
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForpostV1MediaGroupsStats(): array
+    {
+        return [
+            [
+                "url" => "https://advert-media-api.wildberries.ru",
+                "description" => "No description provided",
+            ]
+        ];
+    }
+
+    /**
      * Operation postV1NormqueryBids
      *
      * Установить ставки для поисковых кластеров в валюте профиля продавца
@@ -18706,7 +20479,7 @@ class PromotionApi
      *
      * Статистика медиакампаний
      *
-     * Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+     * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -18720,6 +20493,7 @@ class PromotionApi
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1StatsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\ResponseAdvError1|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @deprecated
      */
     public function postV1Stats($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
     {
@@ -18732,7 +20506,7 @@ class PromotionApi
      *
      * Статистика медиакампаний
      *
-     * Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+     * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -18746,6 +20520,7 @@ class PromotionApi
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1StatsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\ResponseAdvError1|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function postV1StatsWithHttpInfo($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
     {
@@ -19005,7 +20780,7 @@ class PromotionApi
      *
      * Статистика медиакампаний
      *
-     * Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+     * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -19018,6 +20793,7 @@ class PromotionApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function postV1StatsAsync($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
     {
@@ -19034,7 +20810,7 @@ class PromotionApi
      *
      * Статистика медиакампаний
      *
-     * Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+     * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -19047,6 +20823,7 @@ class PromotionApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function postV1StatsAsyncWithHttpInfo($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
     {
@@ -19103,6 +20880,7 @@ class PromotionApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function postV1StatsRequest($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
     {
