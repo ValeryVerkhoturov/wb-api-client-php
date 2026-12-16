@@ -582,7 +582,7 @@ class ItemsResponseProductsInnerProduct implements ModelInterface, ArrayAccess, 
     /**
      * Sets feedback_rating
      *
-     * @param float|null $feedback_rating Оценка пользователей
+     * @param float|null $feedback_rating Оценка покупателей
      *
      * @return self
      */

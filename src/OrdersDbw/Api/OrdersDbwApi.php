@@ -5834,7 +5834,7 @@ class OrdersDbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersDbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiStatusSetResponses|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response
+     * @return \ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiStatusSetResponses|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response
      */
     public function postV3DbwOrdersStatusCancel($api_orders_request_v2, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3DbwOrdersStatusCancel'][0])
     {
@@ -5860,7 +5860,7 @@ class OrdersDbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersDbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiStatusSetResponses|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiStatusSetResponses|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV3DbwOrdersStatusCancelWithHttpInfo($api_orders_request_v2, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3DbwOrdersStatusCancel'][0])
     {
@@ -5968,33 +5968,6 @@ class OrdersDbwApi
 
                     return [
                         ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 402:
-                    if ('\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -6117,14 +6090,6 @@ class OrdersDbwApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 402:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6383,7 +6348,7 @@ class OrdersDbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersDbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiStatusSetResponses|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response
+     * @return \ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiStatusSetResponses|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response
      */
     public function postV3DbwOrdersStatusConfirm($api_orders_request_v2, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3DbwOrdersStatusConfirm'][0])
     {
@@ -6409,7 +6374,7 @@ class OrdersDbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersDbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiStatusSetResponses|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiStatusSetResponses|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\ApiBatchError|\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV3DbwOrdersStatusConfirmWithHttpInfo($api_orders_request_v2, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3DbwOrdersStatusConfirm'][0])
     {
@@ -6517,33 +6482,6 @@ class OrdersDbwApi
 
                     return [
                         ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 402:
-                    if ('\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -6666,14 +6604,6 @@ class OrdersDbwApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew401Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 402:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\OrdersDbw\Model\GetV3DbwOrdersNew402Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

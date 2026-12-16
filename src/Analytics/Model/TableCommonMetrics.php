@@ -720,7 +720,7 @@ class TableCommonMetrics implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets to_client_count
      *
-     * @param int|null $to_client_count В пути к клиенту, шт.
+     * @param int|null $to_client_count В пути к покупателю, шт.
      *
      * @return self
      */
@@ -747,7 +747,7 @@ class TableCommonMetrics implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets from_client_count
      *
-     * @param int|null $from_client_count В пути от клиента, шт.
+     * @param int|null $from_client_count В пути от покупателя, шт.
      *
      * @return self
      */

@@ -582,7 +582,7 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets feedback_rating
      *
-     * @param float|null $feedback_rating Оценка пользователей
+     * @param float|null $feedback_rating Оценка покупателей
      *
      * @return self
      */

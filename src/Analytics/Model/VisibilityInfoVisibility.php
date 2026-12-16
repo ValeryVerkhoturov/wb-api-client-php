@@ -36,7 +36,7 @@ use ValeryVerkhoturov\WbApiClient\Analytics\ObjectSerializer;
  * VisibilityInfoVisibility Class Doc Comment
  *
  * @category Class
- * @description Видимость — процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции
+ * @description Видимость — процент вероятности, что покупатель увидит карточку товара. Зависит от средней позиции
  * @package  ValeryVerkhoturov\WbApiClient\Analytics
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

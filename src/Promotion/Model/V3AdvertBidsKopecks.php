@@ -337,7 +337,7 @@ class V3AdvertBidsKopecks implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets value
      *
-     * @param int|null $value Ставка
+     * @param int|null $value Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      *
      * @return self
      */

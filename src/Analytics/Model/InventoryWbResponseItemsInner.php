@@ -487,7 +487,7 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets quantity
      *
-     * @param int|null $quantity Количество товара на складе, доступное клиентам для добавления в корзину
+     * @param int|null $quantity Количество товара на складе, доступное покупателям для добавления в корзину
      *
      * @return self
      */
@@ -514,7 +514,7 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets in_way_to_client
      *
-     * @param int|null $in_way_to_client В пути к клиенту
+     * @param int|null $in_way_to_client В пути к покупателю
      *
      * @return self
      */
@@ -541,7 +541,7 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets in_way_from_client
      *
-     * @param int|null $in_way_from_client В пути от клиента
+     * @param int|null $in_way_from_client В пути от покупателя
      *
      * @return self
      */
