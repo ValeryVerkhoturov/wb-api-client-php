@@ -153,7 +153,7 @@ class OrderNewDBS implements ModelInterface, ArrayAccess, \JsonSerializable
         'converted_currency_code' => false,
         'cargo_type' => false,
         'is_zero_order' => false,
-        'wb_sticker_id' => false
+        'wb_sticker_id' => true
     ];
 
     /**
@@ -1261,7 +1261,14 @@ class OrderNewDBS implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setWbStickerId($wb_sticker_id)
     {
         if (is_null($wb_sticker_id)) {
-            throw new \InvalidArgumentException('non-nullable wb_sticker_id cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'wb_sticker_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('wb_sticker_id', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['wb_sticker_id'] = $wb_sticker_id;
 
