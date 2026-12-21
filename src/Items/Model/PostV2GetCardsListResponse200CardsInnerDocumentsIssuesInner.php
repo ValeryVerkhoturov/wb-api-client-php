@@ -1,7 +1,7 @@
 <?php
 
 /**
- * PostV3MediaFileResponse200
+ * PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner
  *
  * PHP version 7.4
  *
@@ -33,7 +33,7 @@ use ArrayAccess;
 use ValeryVerkhoturov\WbApiClient\Items\ObjectSerializer;
 
 /**
- * PostV3MediaFileResponse200 Class Doc Comment
+ * PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner Class Doc Comment
  *
  * @category Class
  * @package  ValeryVerkhoturov\WbApiClient\Items
@@ -41,7 +41,7 @@ use ValeryVerkhoturov\WbApiClient\Items\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class PostV3MediaFileResponse200 implements ModelInterface, ArrayAccess, \JsonSerializable
+class PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class PostV3MediaFileResponse200 implements ModelInterface, ArrayAccess, \JsonSe
       *
       * @var string
       */
-    protected static $openAPIModelName = 'PostV3MediaFileResponse200';
+    protected static $openAPIModelName = 'PostV2GetCardsListResponse200_cards_inner_documents_issues_inner';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,10 +58,8 @@ class PostV3MediaFileResponse200 implements ModelInterface, ArrayAccess, \JsonSe
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => 'object',
-        'error' => 'bool',
-        'error_text' => 'string',
-        'additional_errors' => 'object'
+        'code' => 'string',
+        'document_types' => 'int[]'
     ];
 
     /**
@@ -72,10 +70,8 @@ class PostV3MediaFileResponse200 implements ModelInterface, ArrayAccess, \JsonSe
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'data' => null,
-        'error' => null,
-        'error_text' => null,
-        'additional_errors' => null
+        'code' => null,
+        'document_types' => 'int64'
     ];
 
     /**
@@ -84,10 +80,8 @@ class PostV3MediaFileResponse200 implements ModelInterface, ArrayAccess, \JsonSe
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'data' => false,
-        'error' => false,
-        'error_text' => false,
-        'additional_errors' => true
+        'code' => false,
+        'document_types' => false
     ];
 
     /**
@@ -176,10 +170,8 @@ class PostV3MediaFileResponse200 implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $attributeMap = [
-        'data' => 'data',
-        'error' => 'error',
-        'error_text' => 'errorText',
-        'additional_errors' => 'additionalErrors'
+        'code' => 'code',
+        'document_types' => 'documentTypes'
     ];
 
     /**
@@ -188,10 +180,8 @@ class PostV3MediaFileResponse200 implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $setters = [
-        'data' => 'setData',
-        'error' => 'setError',
-        'error_text' => 'setErrorText',
-        'additional_errors' => 'setAdditionalErrors'
+        'code' => 'setCode',
+        'document_types' => 'setDocumentTypes'
     ];
 
     /**
@@ -200,10 +190,8 @@ class PostV3MediaFileResponse200 implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $getters = [
-        'data' => 'getData',
-        'error' => 'getError',
-        'error_text' => 'getErrorText',
-        'additional_errors' => 'getAdditionalErrors'
+        'code' => 'getCode',
+        'document_types' => 'getDocumentTypes'
     ];
 
     /**
@@ -263,10 +251,8 @@ class PostV3MediaFileResponse200 implements ModelInterface, ArrayAccess, \JsonSe
      */
     public function __construct(array $data = null)
     {
-        $this->setIfExists('data', $data ?? [], null);
-        $this->setIfExists('error', $data ?? [], null);
-        $this->setIfExists('error_text', $data ?? [], null);
-        $this->setIfExists('additional_errors', $data ?? [], null);
+        $this->setIfExists('code', $data ?? [], null);
+        $this->setIfExists('document_types', $data ?? [], null);
     }
 
     /**
@@ -312,116 +298,55 @@ class PostV3MediaFileResponse200 implements ModelInterface, ArrayAccess, \JsonSe
 
 
     /**
-     * Gets data
-     *
-     * @return object|null
-     */
-    public function getData()
-    {
-        return $this->container['data'];
-    }
-
-    /**
-     * Sets data
-     *
-     * @param object|null $data data
-     *
-     * @return self
-     */
-    public function setData($data)
-    {
-        if (is_null($data)) {
-            throw new \InvalidArgumentException('non-nullable data cannot be null');
-        }
-        $this->container['data'] = $data;
-
-        return $this;
-    }
-
-    /**
-     * Gets error
-     *
-     * @return bool|null
-     */
-    public function getError()
-    {
-        return $this->container['error'];
-    }
-
-    /**
-     * Sets error
-     *
-     * @param bool|null $error Флаг ошибки
-     *
-     * @return self
-     */
-    public function setError($error)
-    {
-        if (is_null($error)) {
-            throw new \InvalidArgumentException('non-nullable error cannot be null');
-        }
-        $this->container['error'] = $error;
-
-        return $this;
-    }
-
-    /**
-     * Gets error_text
+     * Gets code
      *
      * @return string|null
      */
-    public function getErrorText()
+    public function getCode()
     {
-        return $this->container['error_text'];
+        return $this->container['code'];
     }
 
     /**
-     * Sets error_text
+     * Sets code
      *
-     * @param string|null $error_text Описание ошибки
+     * @param string|null $code Ошибка
      *
      * @return self
      */
-    public function setErrorText($error_text)
+    public function setCode($code)
     {
-        if (is_null($error_text)) {
-            throw new \InvalidArgumentException('non-nullable error_text cannot be null');
+        if (is_null($code)) {
+            throw new \InvalidArgumentException('non-nullable code cannot be null');
         }
-        $this->container['error_text'] = $error_text;
+        $this->container['code'] = $code;
 
         return $this;
     }
 
     /**
-     * Gets additional_errors
+     * Gets document_types
      *
-     * @return object|null
+     * @return int[]|null
      */
-    public function getAdditionalErrors()
+    public function getDocumentTypes()
     {
-        return $this->container['additional_errors'];
+        return $this->container['document_types'];
     }
 
     /**
-     * Sets additional_errors
+     * Sets document_types
      *
-     * @param object|null $additional_errors Дополнительные ошибки
+     * @param int[]|null $document_types Типы документов, к которым относится ошибка:   - `1` — Сертификат соответствия   - `2` — Декларация о соответствии   - `3` — Свидетельство о государственной регистрации (СГР)   - `4` — Регистрационное удостоверение (РУ) на медицинские изделия   - `5` — Регистрационное удостоверение Республики Беларусь   - `7` — Данные о регистрации пестицида   - `8` — Данные о регистрации агрохимиката   - `9` — Регистрационное удостоверение (РУ) на лекарственные препараты
      *
      * @return self
      */
-    public function setAdditionalErrors($additional_errors)
+    public function setDocumentTypes($document_types)
     {
-        if (is_null($additional_errors)) {
-            array_push($this->openAPINullablesSetToNull, 'additional_errors');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('additional_errors', $nullablesSetToNull);
-            if ($index !== false) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+        if (is_null($document_types)) {
+            throw new \InvalidArgumentException('non-nullable document_types cannot be null');
         }
-        $this->container['additional_errors'] = $additional_errors;
+        $this->container['document_types'] = $document_types;
 
         return $this;
     }

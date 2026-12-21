@@ -150,6 +150,9 @@ class ItemsApi
         'getV3DbwWarehousesWarehouseIdContacts' => [
             'application/json',
         ],
+        'getV3MediaTaskIdStatus' => [
+            'application/json',
+        ],
         'getV3Offices' => [
             'application/json',
         ],
@@ -13981,6 +13984,521 @@ class ItemsApi
     }
 
     /**
+     * Operation getV3MediaTaskIdStatus
+     *
+     * Проверить статус загрузки медиафайлов
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает статус загрузки медиафайлов.  Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ &#x60;200&#x60; со &#x60;\&quot;status\&quot;:\&quot;success\&quot;&#x60; только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.  Статус может быть только &#x60;success&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://content-api.wildberries.ru
+     *
+     * @param  string $task_id ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV3MediaTaskIdStatus'] to see the possible values for this operation
+     *
+     * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\GetV3MediaTaskIdStatus200Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\Response4XX|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
+     */
+    public function getV3MediaTaskIdStatus($task_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3MediaTaskIdStatus'][0])
+    {
+        list($response) = $this->getV3MediaTaskIdStatusWithHttpInfo($task_id, $hostIndex, $variables, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getV3MediaTaskIdStatusWithHttpInfo
+     *
+     * Проверить статус загрузки медиафайлов
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает статус загрузки медиафайлов.  Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ &#x60;200&#x60; со &#x60;\&quot;status\&quot;:\&quot;success\&quot;&#x60; только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.  Статус может быть только &#x60;success&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://content-api.wildberries.ru
+     *
+     * @param  string $task_id ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV3MediaTaskIdStatus'] to see the possible values for this operation
+     *
+     * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\GetV3MediaTaskIdStatus200Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\Response4XX|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getV3MediaTaskIdStatusWithHttpInfo($task_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3MediaTaskIdStatus'][0])
+    {
+        $request = $this->getV3MediaTaskIdStatusRequest($task_id, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch ($statusCode) {
+                case 200:
+                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV3MediaTaskIdStatus200Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV3MediaTaskIdStatus200Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV3MediaTaskIdStatus200Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\Response4XX' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\Response4XX' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\Response4XX', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV3MediaTaskIdStatus200Response';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV3MediaTaskIdStatus200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Items\Model\Response4XX',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getV3MediaTaskIdStatusAsync
+     *
+     * Проверить статус загрузки медиафайлов
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает статус загрузки медиафайлов.  Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ &#x60;200&#x60; со &#x60;\&quot;status\&quot;:\&quot;success\&quot;&#x60; только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.  Статус может быть только &#x60;success&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://content-api.wildberries.ru
+     *
+     * @param  string $task_id ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV3MediaTaskIdStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV3MediaTaskIdStatusAsync($task_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3MediaTaskIdStatus'][0])
+    {
+        return $this->getV3MediaTaskIdStatusAsyncWithHttpInfo($task_id, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getV3MediaTaskIdStatusAsyncWithHttpInfo
+     *
+     * Проверить статус загрузки медиафайлов
+     *
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает статус загрузки медиафайлов.  Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ &#x60;200&#x60; со &#x60;\&quot;status\&quot;:\&quot;success\&quot;&#x60; только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.  Статус может быть только &#x60;success&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://content-api.wildberries.ru
+     *
+     * @param  string $task_id ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV3MediaTaskIdStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV3MediaTaskIdStatusAsyncWithHttpInfo($task_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3MediaTaskIdStatus'][0])
+    {
+        $returnType = '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV3MediaTaskIdStatus200Response';
+        $request = $this->getV3MediaTaskIdStatusRequest($task_id, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getV3MediaTaskIdStatus'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://content-api.wildberries.ru
+     *
+     * @param  string $task_id ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV3MediaTaskIdStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getV3MediaTaskIdStatusRequest($task_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3MediaTaskIdStatus'][0])
+    {
+
+        // verify the required parameter 'task_id' is set
+        if ($task_id === null || (is_array($task_id) && count($task_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $task_id when calling getV3MediaTaskIdStatus'
+            );
+        }
+
+
+        $resourcePath = '/api/content/v3/media/{taskId}/status';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($task_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'taskId' . '}',
+                ObjectSerializer::toPathValue($task_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForgetV3MediaTaskIdStatus();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation getV3MediaTaskIdStatus
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForgetV3MediaTaskIdStatus(): array
+    {
+        return [
+            [
+                "url" => "https://content-api.wildberries.ru",
+                "description" => "No description provided",
+            ]
+        ];
+    }
+
+    /**
      * Operation getV3Offices
      *
      * Получить список складов WB
@@ -26616,7 +27134,7 @@ class ItemsApi
      *
      * Загрузить медиафайл
      *
-     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
+     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -26624,17 +27142,17 @@ class ItemsApi
      * URL: https://content-api-sandbox.wildberries.ru
      *
      * @param  string $x_nm_id Артикул WB (required)
-     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-     * @param  \SplFileObject $uploadfile uploadfile (optional)
+     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+     * @param  \SplFileObject $uploadfile uploadfile (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV3MediaFile'] to see the possible values for this operation
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFileResponse200|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
      */
-    public function postV3MediaFile($x_nm_id, $x_photo_number, $uploadfile = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
+    public function postV3MediaFile($x_nm_id, $x_photo_number, $uploadfile, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
     {
         list($response) = $this->postV3MediaFileWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile, $hostIndex, $variables, $contentType);
         return $response;
@@ -26645,7 +27163,7 @@ class ItemsApi
      *
      * Загрузить медиафайл
      *
-     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
+     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -26653,17 +27171,17 @@ class ItemsApi
      * URL: https://content-api-sandbox.wildberries.ru
      *
      * @param  string $x_nm_id Артикул WB (required)
-     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-     * @param  \SplFileObject $uploadfile (optional)
+     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+     * @param  \SplFileObject $uploadfile (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV3MediaFile'] to see the possible values for this operation
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFileResponse200|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function postV3MediaFileWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
+    public function postV3MediaFileWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
     {
         $request = $this->postV3MediaFileRequest($x_nm_id, $x_photo_number, $uploadfile, $hostIndex, $variables, $contentType);
 
@@ -26692,11 +27210,11 @@ class ItemsApi
 
             switch ($statusCode) {
                 case 200:
-                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFileResponse200' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFileResponse200' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -26714,7 +27232,7 @@ class ItemsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFileResponse200', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -26868,7 +27386,7 @@ class ItemsApi
                 );
             }
 
-            $returnType = '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFileResponse200';
+            $returnType = '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -26901,7 +27419,7 @@ class ItemsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFileResponse200',
+                        '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -26956,7 +27474,7 @@ class ItemsApi
      *
      * Загрузить медиафайл
      *
-     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
+     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -26964,8 +27482,8 @@ class ItemsApi
      * URL: https://content-api-sandbox.wildberries.ru
      *
      * @param  string $x_nm_id Артикул WB (required)
-     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-     * @param  \SplFileObject $uploadfile (optional)
+     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+     * @param  \SplFileObject $uploadfile (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV3MediaFile'] to see the possible values for this operation
@@ -26973,7 +27491,7 @@ class ItemsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postV3MediaFileAsync($x_nm_id, $x_photo_number, $uploadfile = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
+    public function postV3MediaFileAsync($x_nm_id, $x_photo_number, $uploadfile, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
     {
         return $this->postV3MediaFileAsyncWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile, $hostIndex, $variables, $contentType)
             ->then(
@@ -26988,7 +27506,7 @@ class ItemsApi
      *
      * Загрузить медиафайл
      *
-     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
+     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -26996,8 +27514,8 @@ class ItemsApi
      * URL: https://content-api-sandbox.wildberries.ru
      *
      * @param  string $x_nm_id Артикул WB (required)
-     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-     * @param  \SplFileObject $uploadfile (optional)
+     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+     * @param  \SplFileObject $uploadfile (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV3MediaFile'] to see the possible values for this operation
@@ -27005,9 +27523,9 @@ class ItemsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postV3MediaFileAsyncWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
+    public function postV3MediaFileAsyncWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
     {
-        $returnType = '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFileResponse200';
+        $returnType = '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response';
         $request = $this->postV3MediaFileRequest($x_nm_id, $x_photo_number, $uploadfile, $hostIndex, $variables, $contentType);
 
         return $this->client
@@ -27055,8 +27573,8 @@ class ItemsApi
      * URL: https://content-api-sandbox.wildberries.ru
      *
      * @param  string $x_nm_id Артикул WB (required)
-     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-     * @param  \SplFileObject $uploadfile (optional)
+     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+     * @param  \SplFileObject $uploadfile (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV3MediaFile'] to see the possible values for this operation
@@ -27064,7 +27582,7 @@ class ItemsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function postV3MediaFileRequest($x_nm_id, $x_photo_number, $uploadfile = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
+    public function postV3MediaFileRequest($x_nm_id, $x_photo_number, $uploadfile, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
     {
 
         // verify the required parameter 'x_nm_id' is set
@@ -27081,6 +27599,12 @@ class ItemsApi
             );
         }
 
+        // verify the required parameter 'uploadfile' is set
+        if ($uploadfile === null || (is_array($uploadfile) && count($uploadfile) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $uploadfile when calling postV3MediaFile'
+            );
+        }
 
 
         $resourcePath = '/content/v3/media/file';
@@ -27205,7 +27729,7 @@ class ItemsApi
      *
      * Загрузить медиафайлы по ссылкам
      *
-     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, &#x60;/file\\_name.jpg&#x60;. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (&#x60;200&#x60;) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
+     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, &#x60;/file\\_name.jpg&#x60;. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (&#x60;200&#x60;) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -27219,7 +27743,7 @@ class ItemsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaSaveResponse200|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
      */
     public function postV3MediaSave($post_v3_media_save_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaSave'][0])
     {
@@ -27232,7 +27756,7 @@ class ItemsApi
      *
      * Загрузить медиафайлы по ссылкам
      *
-     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, &#x60;/file\\_name.jpg&#x60;. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (&#x60;200&#x60;) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
+     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, &#x60;/file\\_name.jpg&#x60;. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (&#x60;200&#x60;) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -27246,7 +27770,7 @@ class ItemsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaSaveResponse200|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV3MediaSaveWithHttpInfo($post_v3_media_save_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaSave'][0])
     {
@@ -27277,11 +27801,11 @@ class ItemsApi
 
             switch ($statusCode) {
                 case 200:
-                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaSaveResponse200' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaSaveResponse200' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -27299,7 +27823,7 @@ class ItemsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaSaveResponse200', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -27438,33 +27962,6 @@ class ItemsApi
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
-                case 422:
-                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors' !== 'string') {
-                            try {
-                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
-                            } catch (\JsonException $exception) {
-                                throw new ApiException(
-                                    sprintf(
-                                        'Error JSON decoding server response (%s)',
-                                        $request->getUri()
-                                    ),
-                                    $statusCode,
-                                    $response->getHeaders(),
-                                    $content
-                                );
-                            }
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
                 case 429:
                     if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
@@ -27507,7 +28004,7 @@ class ItemsApi
                 );
             }
 
-            $returnType = '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaSaveResponse200';
+            $returnType = '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -27540,7 +28037,7 @@ class ItemsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaSaveResponse200',
+                        '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -27585,14 +28082,6 @@ class ItemsApi
                     );
                     $e->setResponseObject($data);
                     break;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Items\Model\MediaErrors',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -27611,7 +28100,7 @@ class ItemsApi
      *
      * Загрузить медиафайлы по ссылкам
      *
-     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, &#x60;/file\\_name.jpg&#x60;. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (&#x60;200&#x60;) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
+     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, &#x60;/file\\_name.jpg&#x60;. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (&#x60;200&#x60;) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -27641,7 +28130,7 @@ class ItemsApi
      *
      * Загрузить медиафайлы по ссылкам
      *
-     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, &#x60;/file\\_name.jpg&#x60;. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (&#x60;200&#x60;) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
+     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, &#x60;/file\\_name.jpg&#x60;. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (&#x60;200&#x60;) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -27658,7 +28147,7 @@ class ItemsApi
      */
     public function postV3MediaSaveAsyncWithHttpInfo($post_v3_media_save_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaSave'][0])
     {
-        $returnType = '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaSaveResponse200';
+        $returnType = '\ValeryVerkhoturov\WbApiClient\Items\Model\PostV3MediaFile200Response';
         $request = $this->postV3MediaSaveRequest($post_v3_media_save_request, $hostIndex, $variables, $contentType);
 
         return $this->client
@@ -27833,7 +28322,7 @@ class ItemsApi
      *
      * Получить остатки товаров
      *
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -27861,7 +28350,7 @@ class ItemsApi
      *
      * Получить остатки товаров
      *
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -28206,7 +28695,7 @@ class ItemsApi
      *
      * Получить остатки товаров
      *
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -28237,7 +28726,7 @@ class ItemsApi
      *
      * Получить остатки товаров
      *
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -29417,7 +29906,7 @@ class ItemsApi
      *
      * Обновить остатки товаров
      *
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -29444,7 +29933,7 @@ class ItemsApi
      *
      * Обновить остатки товаров
      *
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -29566,7 +30055,7 @@ class ItemsApi
      *
      * Обновить остатки товаров
      *
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -29597,7 +30086,7 @@ class ItemsApi
      *
      * Обновить остатки товаров
      *
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.

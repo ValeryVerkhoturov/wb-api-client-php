@@ -50,7 +50,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var string
       */
-    protected static $openAPIModelName = 'mediaErrors';
+    protected static $openAPIModelName = 'MediaErrors';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,7 +58,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'additional_errors' => 'object',
+        'additional_errors' => 'string',
         'data' => 'object',
         'error' => 'bool',
         'error_text' => 'string'
@@ -314,7 +314,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets additional_errors
      *
-     * @return object|null
+     * @return string|null
      */
     public function getAdditionalErrors()
     {
@@ -324,7 +324,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets additional_errors
      *
-     * @param object|null $additional_errors Дополнительные ошибки
+     * @param string|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

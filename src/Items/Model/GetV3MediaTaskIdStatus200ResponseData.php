@@ -1,7 +1,7 @@
 <?php
 
 /**
- * PostV3MediaSaveResponse200
+ * GetV3MediaTaskIdStatus200ResponseData
  *
  * PHP version 7.4
  *
@@ -33,7 +33,7 @@ use ArrayAccess;
 use ValeryVerkhoturov\WbApiClient\Items\ObjectSerializer;
 
 /**
- * PostV3MediaSaveResponse200 Class Doc Comment
+ * GetV3MediaTaskIdStatus200ResponseData Class Doc Comment
  *
  * @category Class
  * @package  ValeryVerkhoturov\WbApiClient\Items
@@ -41,7 +41,7 @@ use ValeryVerkhoturov\WbApiClient\Items\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSerializable
+class GetV3MediaTaskIdStatus200ResponseData implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSe
       *
       * @var string
       */
-    protected static $openAPIModelName = 'PostV3MediaSaveResponse200';
+    protected static $openAPIModelName = 'getV3MediaTaskIdStatus_200_response_data';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,10 +58,7 @@ class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSe
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => 'object',
-        'error' => 'bool',
-        'error_text' => 'string',
-        'additional_errors' => 'object'
+        'status' => 'string'
     ];
 
     /**
@@ -72,10 +69,7 @@ class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSe
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'data' => null,
-        'error' => null,
-        'error_text' => null,
-        'additional_errors' => null
+        'status' => null
     ];
 
     /**
@@ -84,10 +78,7 @@ class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSe
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'data' => false,
-        'error' => false,
-        'error_text' => false,
-        'additional_errors' => true
+        'status' => false
     ];
 
     /**
@@ -176,10 +167,7 @@ class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $attributeMap = [
-        'data' => 'data',
-        'error' => 'error',
-        'error_text' => 'errorText',
-        'additional_errors' => 'additionalErrors'
+        'status' => 'status'
     ];
 
     /**
@@ -188,10 +176,7 @@ class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $setters = [
-        'data' => 'setData',
-        'error' => 'setError',
-        'error_text' => 'setErrorText',
-        'additional_errors' => 'setAdditionalErrors'
+        'status' => 'setStatus'
     ];
 
     /**
@@ -200,10 +185,7 @@ class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $getters = [
-        'data' => 'getData',
-        'error' => 'getError',
-        'error_text' => 'getErrorText',
-        'additional_errors' => 'getAdditionalErrors'
+        'status' => 'getStatus'
     ];
 
     /**
@@ -247,6 +229,19 @@ class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSe
         return self::$openAPIModelName;
     }
 
+    public const STATUS_SUCCESS = 'success';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getStatusAllowableValues()
+    {
+        return [
+            self::STATUS_SUCCESS,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -263,10 +258,7 @@ class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSe
      */
     public function __construct(array $data = null)
     {
-        $this->setIfExists('data', $data ?? [], null);
-        $this->setIfExists('error', $data ?? [], null);
-        $this->setIfExists('error_text', $data ?? [], null);
-        $this->setIfExists('additional_errors', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
     }
 
     /**
@@ -296,6 +288,18 @@ class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSe
     {
         $invalidProperties = [];
 
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
+        }
+        $allowedValues = $this->getStatusAllowableValues();
+        if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'status', must be one of '%s'",
+                $this->container['status'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -312,116 +316,38 @@ class PostV3MediaSaveResponse200 implements ModelInterface, ArrayAccess, \JsonSe
 
 
     /**
-     * Gets data
+     * Gets status
      *
-     * @return object|null
+     * @return string
      */
-    public function getData()
+    public function getStatus()
     {
-        return $this->container['data'];
+        return $this->container['status'];
     }
 
     /**
-     * Sets data
+     * Sets status
      *
-     * @param object|null $data data
+     * @param string $status Статус загрузки:   - `success` — успешно
      *
      * @return self
      */
-    public function setData($data)
+    public function setStatus($status)
     {
-        if (is_null($data)) {
-            throw new \InvalidArgumentException('non-nullable data cannot be null');
+        if (is_null($status)) {
+            throw new \InvalidArgumentException('non-nullable status cannot be null');
         }
-        $this->container['data'] = $data;
-
-        return $this;
-    }
-
-    /**
-     * Gets error
-     *
-     * @return bool|null
-     */
-    public function getError()
-    {
-        return $this->container['error'];
-    }
-
-    /**
-     * Sets error
-     *
-     * @param bool|null $error Флаг ошибки
-     *
-     * @return self
-     */
-    public function setError($error)
-    {
-        if (is_null($error)) {
-            throw new \InvalidArgumentException('non-nullable error cannot be null');
+        $allowedValues = $this->getStatusAllowableValues();
+        if (!in_array($status, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'status', must be one of '%s'",
+                    $status,
+                    implode("', '", $allowedValues)
+                )
+            );
         }
-        $this->container['error'] = $error;
-
-        return $this;
-    }
-
-    /**
-     * Gets error_text
-     *
-     * @return string|null
-     */
-    public function getErrorText()
-    {
-        return $this->container['error_text'];
-    }
-
-    /**
-     * Sets error_text
-     *
-     * @param string|null $error_text Описание ошибки
-     *
-     * @return self
-     */
-    public function setErrorText($error_text)
-    {
-        if (is_null($error_text)) {
-            throw new \InvalidArgumentException('non-nullable error_text cannot be null');
-        }
-        $this->container['error_text'] = $error_text;
-
-        return $this;
-    }
-
-    /**
-     * Gets additional_errors
-     *
-     * @return object|null
-     */
-    public function getAdditionalErrors()
-    {
-        return $this->container['additional_errors'];
-    }
-
-    /**
-     * Sets additional_errors
-     *
-     * @param object|null $additional_errors Дополнительные ошибки
-     *
-     * @return self
-     */
-    public function setAdditionalErrors($additional_errors)
-    {
-        if (is_null($additional_errors)) {
-            array_push($this->openAPINullablesSetToNull, 'additional_errors');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('additional_errors', $nullablesSetToNull);
-            if ($index !== false) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['additional_errors'] = $additional_errors;
+        $this->container['status'] = $status;
 
         return $this;
     }

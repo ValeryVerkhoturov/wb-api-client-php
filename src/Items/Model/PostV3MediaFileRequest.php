@@ -275,6 +275,9 @@ class PostV3MediaFileRequest implements ModelInterface, ArrayAccess, \JsonSerial
     {
         $invalidProperties = [];
 
+        if ($this->container['uploadfile'] === null) {
+            $invalidProperties[] = "'uploadfile' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -293,7 +296,7 @@ class PostV3MediaFileRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets uploadfile
      *
-     * @return \SplFileObject|null
+     * @return \SplFileObject
      */
     public function getUploadfile()
     {
@@ -303,7 +306,7 @@ class PostV3MediaFileRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets uploadfile
      *
-     * @param \SplFileObject|null $uploadfile uploadfile
+     * @param \SplFileObject $uploadfile uploadfile
      *
      * @return self
      */

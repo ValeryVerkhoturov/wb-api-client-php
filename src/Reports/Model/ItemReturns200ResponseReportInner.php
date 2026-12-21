@@ -768,7 +768,7 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
     /**
      * Sets return_reason
      *
-     * @param string|null $return_reason Причина возврата.  Поле возвращается только при `\"returnType\":\"Возврат неопознанного товара\"`
+     * @param string|null $return_reason Причина возврата. Поле возвращается только при `\"returnType\":\"Возврат неопознанного товара\"`
      *
      * @return self
      */
