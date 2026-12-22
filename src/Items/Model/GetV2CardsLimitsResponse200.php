@@ -61,7 +61,7 @@ class GetV2CardsLimitsResponse200 implements ModelInterface, ArrayAccess, \JsonS
         'data' => '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2CardsLimitsResponse200Data',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'string'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -395,7 +395,7 @@ class GetV2CardsLimitsResponse200 implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets additional_errors
      *
-     * @return string|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -405,7 +405,7 @@ class GetV2CardsLimitsResponse200 implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets additional_errors
      *
-     * @param string|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

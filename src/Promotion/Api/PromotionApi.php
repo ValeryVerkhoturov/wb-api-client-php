@@ -1117,7 +1117,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV0BidsRecommendations200Response|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV0BidsRecommendations200Response|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV0BidsRecommendations($nm_id, $advert_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV0BidsRecommendations'][0])
     {
@@ -1144,7 +1144,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV0BidsRecommendations200Response|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV0BidsRecommendations200Response|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV0BidsRecommendationsWithHttpInfo($nm_id, $advert_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV0BidsRecommendations'][0])
     {
@@ -1256,11 +1256,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -1278,7 +1278,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1381,7 +1381,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2246,7 +2246,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2563,7 +2563,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3464,7 +3464,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3789,7 +3789,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4037,7 +4037,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1AdvertResponse200|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1AdvertResponse200|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV1Advert($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Advert'][0])
     {
@@ -4063,7 +4063,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1AdvertResponse200|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1AdvertResponse200|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1AdvertWithHttpInfo($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Advert'][0])
     {
@@ -4175,11 +4175,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -4197,7 +4197,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -4300,7 +4300,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4558,7 +4558,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1AdvertsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1AdvertsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV1Adverts($status = null, $type = null, $limit = null, $offset = null, $order = null, $direction = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Adverts'][0])
     {
@@ -4589,7 +4589,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1AdvertsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1AdvertsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1AdvertsWithHttpInfo($status = null, $type = null, $limit = null, $offset = null, $order = null, $direction = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Adverts'][0])
     {
@@ -4674,11 +4674,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -4696,7 +4696,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -4791,7 +4791,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5102,7 +5102,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1BalanceResponse200|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1BalanceResponse200|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV1Balance(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Balance'][0])
     {
@@ -5127,7 +5127,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1BalanceResponse200|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1BalanceResponse200|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1BalanceWithHttpInfo(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Balance'][0])
     {
@@ -5239,11 +5239,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -5261,7 +5261,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -5364,7 +5364,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5602,7 +5602,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV1CalendarPromotions($start_date_time, $end_date_time, $all_promo, $limit = null, $offset = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1CalendarPromotions'][0])
     {
@@ -5632,7 +5632,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1CalendarPromotionsWithHttpInfo($start_date_time, $end_date_time, $all_promo, $limit = null, $offset = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1CalendarPromotions'][0])
     {
@@ -5771,11 +5771,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -5793,7 +5793,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -5904,7 +5904,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6230,7 +6230,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsDetails200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsDetails200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV1CalendarPromotionsDetails($promotion_ids, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1CalendarPromotionsDetails'][0])
     {
@@ -6256,7 +6256,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsDetails200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsDetails200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1CalendarPromotionsDetailsWithHttpInfo($promotion_ids, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1CalendarPromotionsDetails'][0])
     {
@@ -6395,11 +6395,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -6417,7 +6417,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -6528,7 +6528,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6790,7 +6790,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures422Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV1CalendarPromotionsNomenclatures($promotion_id, $in_action, $limit = null, $offset = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1CalendarPromotionsNomenclatures'][0])
     {
@@ -6819,7 +6819,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures422Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1CalendarPromotionsNomenclaturesWithHttpInfo($promotion_id, $in_action, $limit = null, $offset = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1CalendarPromotionsNomenclatures'][0])
     {
@@ -6877,11 +6877,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 400:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -6899,7 +6899,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -6958,11 +6958,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -6980,16 +6980,16 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
                 case 422:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures422Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures422Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -7007,7 +7007,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures422Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -7094,7 +7094,7 @@ class PromotionApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7118,7 +7118,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7126,7 +7126,7 @@ class PromotionApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures422Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7892,7 +7892,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CountResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CountResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV1Count(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Count'][0])
     {
@@ -7917,7 +7917,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CountResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CountResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1CountWithHttpInfo(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Count'][0])
     {
@@ -8002,11 +8002,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -8024,7 +8024,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -8119,7 +8119,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8354,7 +8354,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PaymentsResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PaymentsResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV1Payments($from = null, $to = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Payments'][0])
     {
@@ -8381,7 +8381,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PaymentsResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PaymentsResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1PaymentsWithHttpInfo($from = null, $to = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Payments'][0])
     {
@@ -8493,11 +8493,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -8515,7 +8515,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -8618,7 +8618,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8877,7 +8877,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCountResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCountResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV1PromotionCount(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1PromotionCount'][0])
     {
@@ -8902,7 +8902,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCountResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCountResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1PromotionCountWithHttpInfo(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1PromotionCount'][0])
     {
@@ -8987,11 +8987,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -9009,7 +9009,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -9104,7 +9104,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9338,7 +9338,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1SupplierSubjectsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1SupplierSubjectsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV1SupplierSubjects($payment_type = 'cpm', ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SupplierSubjects'][0])
     {
@@ -9364,7 +9364,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1SupplierSubjectsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1SupplierSubjectsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1SupplierSubjectsWithHttpInfo($payment_type = 'cpm', ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SupplierSubjects'][0])
     {
@@ -9449,11 +9449,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -9471,7 +9471,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -9566,7 +9566,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9814,7 +9814,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1UpdResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1UpdResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV1Upd($from, $to, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Upd'][0])
     {
@@ -9841,7 +9841,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1UpdResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1UpdResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1UpdWithHttpInfo($from, $to, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Upd'][0])
     {
@@ -9953,11 +9953,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -9975,7 +9975,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -10078,7 +10078,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10352,7 +10352,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetAdverts|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetAdverts|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      * @deprecated
      */
     public function getV2Adverts($ids = null, $statuses = null, $payment_type = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV2Adverts'][0])
@@ -10381,7 +10381,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetAdverts|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\GetAdverts|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      * @deprecated
      */
     public function getV2AdvertsWithHttpInfo($ids = null, $statuses = null, $payment_type = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV2Adverts'][0])
@@ -10494,11 +10494,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -10516,7 +10516,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -10619,7 +10619,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10899,7 +10899,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\V3GetAdvertsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\V3GetAdvertsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV3Adverts($advert_ids = null, $statuses = null, $next = '', $limit = 50, $payment_type = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3Adverts'][0])
     {
@@ -10929,7 +10929,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\V3GetAdvertsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\V3GetAdvertsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV3AdvertsWithHttpInfo($advert_ids = null, $statuses = null, $next = '', $limit = 50, $payment_type = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3Adverts'][0])
     {
@@ -11041,11 +11041,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -11063,7 +11063,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -11166,7 +11166,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11473,7 +11473,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\FullStatsItem[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\FullStatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\FullStatsItem[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\FullStatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      * @deprecated
      */
     public function getV3Fullstats($ids, $begin_date, $end_date, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3Fullstats'][0])
@@ -11502,7 +11502,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\FullStatsItem[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\FullStatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\FullStatsItem[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\FullStatsError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      * @deprecated
      */
     public function getV3FullstatsWithHttpInfo($ids, $begin_date, $end_date, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3Fullstats'][0])
@@ -11615,11 +11615,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -11637,7 +11637,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -11740,7 +11740,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12036,7 +12036,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\V4FullStatsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StandardizedBatchError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\V4FullStatsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StandardizedBatchError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV4Fullstats($advert_ids, $begin_date, $end_date, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV4Fullstats'][0])
     {
@@ -12064,7 +12064,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\V4FullStatsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StandardizedBatchError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\V4FullStatsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StandardizedBatchError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV4FullstatsWithHttpInfo($advert_ids, $begin_date, $end_date, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV4Fullstats'][0])
     {
@@ -12176,11 +12176,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -12198,7 +12198,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -12301,7 +12301,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12598,7 +12598,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PatchV0AuctionNmsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PatchV0AuctionNmsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function patchV0AuctionNms($patch_v0_auction_nms_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['patchV0AuctionNms'][0])
     {
@@ -12624,7 +12624,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PatchV0AuctionNmsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PatchV0AuctionNmsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function patchV0AuctionNmsWithHttpInfo($patch_v0_auction_nms_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['patchV0AuctionNms'][0])
     {
@@ -12736,11 +12736,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -12758,7 +12758,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -12861,7 +12861,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13112,7 +13112,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PatchV1BidsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PatchV1BidsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function patchV1Bids($patch_v1_bids_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['patchV1Bids'][0])
     {
@@ -13138,7 +13138,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PatchV1BidsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PatchV1BidsResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function patchV1BidsWithHttpInfo($patch_v1_bids_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['patchV1Bids'][0])
     {
@@ -13250,11 +13250,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -13272,7 +13272,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -13375,7 +13375,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14969,7 +14969,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\V0GetNormQueryListResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\V0GetNormQueryListResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function postV0NormqueryList($v0_get_norm_query_list_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV0NormqueryList'][0])
     {
@@ -14995,7 +14995,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\V0GetNormQueryListResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\V0GetNormQueryListResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV0NormqueryListWithHttpInfo($v0_get_norm_query_list_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV0NormqueryList'][0])
     {
@@ -15107,11 +15107,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -15129,7 +15129,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -15232,7 +15232,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16389,7 +16389,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16629,7 +16629,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1BidsMinResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StandardizedBatchError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1BidsMinResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StandardizedBatchError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function postV1BidsMin($post_v1_bids_min_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1BidsMin'][0])
     {
@@ -16655,7 +16655,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1BidsMinResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StandardizedBatchError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1BidsMinResponse200|\ValeryVerkhoturov\WbApiClient\Promotion\Model\StandardizedBatchError|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV1BidsMinWithHttpInfo($post_v1_bids_min_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1BidsMin'][0])
     {
@@ -16767,11 +16767,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -16789,7 +16789,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -16892,7 +16892,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17144,7 +17144,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\ResponseWithReturn|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1BudgetDepositResponse400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\ResponseWithReturn|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1BudgetDepositResponse400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function postV1BudgetDeposit($id, $post_v1_budget_deposit_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1BudgetDeposit'][0])
     {
@@ -17171,7 +17171,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\ResponseWithReturn|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1BudgetDepositResponse400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\ResponseWithReturn|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1BudgetDepositResponse400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV1BudgetDepositWithHttpInfo($id, $post_v1_budget_deposit_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1BudgetDeposit'][0])
     {
@@ -17283,11 +17283,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -17305,7 +17305,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -17408,7 +17408,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17678,7 +17678,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1CalendarPromotionsUpload200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1CalendarPromotionsUpload422Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1CalendarPromotionsUpload200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function postV1CalendarPromotionsUpload($post_v1_calendar_promotions_upload_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1CalendarPromotionsUpload'][0])
     {
@@ -17704,7 +17704,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1CalendarPromotionsUpload200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1CalendarPromotionsUpload422Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1CalendarPromotionsUpload200Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions402Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV1CalendarPromotionsUploadWithHttpInfo($post_v1_calendar_promotions_upload_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1CalendarPromotionsUpload'][0])
     {
@@ -17762,11 +17762,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 400:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -17784,7 +17784,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -17843,11 +17843,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -17865,16 +17865,16 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
                 case 422:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1CalendarPromotionsUpload422Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1CalendarPromotionsUpload422Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -17892,7 +17892,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1CalendarPromotionsUpload422Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -17979,7 +17979,7 @@ class PromotionApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotionsNomenclatures400Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -18003,7 +18003,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -18011,7 +18011,7 @@ class PromotionApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1CalendarPromotionsUpload422Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1CalendarPromotions400Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -20540,7 +20540,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\V1GetNormQueryStatsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\V1GetNormQueryStatsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function postV1NormqueryStats($v1_get_norm_query_stats_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1NormqueryStats'][0])
     {
@@ -20566,7 +20566,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\V1GetNormQueryStatsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\V1GetNormQueryStatsResponse|\ValeryVerkhoturov\WbApiClient\Promotion\Model\Response400|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV1NormqueryStatsWithHttpInfo($v1_get_norm_query_stats_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1NormqueryStats'][0])
     {
@@ -20678,11 +20678,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -20700,7 +20700,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -20803,7 +20803,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -21054,7 +21054,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1StatsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\ResponseAdvError1|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1StatsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\ResponseAdvError1|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      * @deprecated
      */
     public function postV1Stats($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
@@ -21081,7 +21081,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1StatsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\ResponseAdvError1|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV1StatsResponse200Inner[]|\ValeryVerkhoturov\WbApiClient\Promotion\Model\ResponseAdvError1|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      * @deprecated
      */
     public function postV1StatsWithHttpInfo($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
@@ -21194,11 +21194,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -21216,7 +21216,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -21319,7 +21319,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -21579,7 +21579,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\V2BudgetResponse|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\V2BudgetResponse|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function postV2Budget($v2_budget_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2Budget'][0])
     {
@@ -21605,7 +21605,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\V2BudgetResponse|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\V2BudgetResponse|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV2BudgetWithHttpInfo($v2_budget_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2Budget'][0])
     {
@@ -21717,11 +21717,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -21739,7 +21739,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -21842,7 +21842,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -22093,7 +22093,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return int|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return int|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function postV2SeacatSaveAd($post_v2_seacat_save_ad_request = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2SeacatSaveAd'][0])
     {
@@ -22119,7 +22119,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of int|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of int|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV2SeacatSaveAdWithHttpInfo($post_v2_seacat_save_ad_request = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2SeacatSaveAd'][0])
     {
@@ -22231,11 +22231,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -22253,7 +22253,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -22356,7 +22356,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -22601,7 +22601,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV2SupplierNmsResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV2SupplierNmsResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response
      */
     public function postV2SupplierNms($request_body = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2SupplierNms'][0])
     {
@@ -22627,7 +22627,7 @@ class PromotionApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV2SupplierNmsResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Promotion\Model\PostV2SupplierNmsResponse200Inner[]|string|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response|\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV2SupplierNmsWithHttpInfo($request_body = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2SupplierNms'][0])
     {
@@ -22739,11 +22739,11 @@ class PromotionApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -22761,7 +22761,7 @@ class PromotionApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -22864,7 +22864,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -23186,7 +23186,7 @@ class PromotionApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Promotion\Model\GetV1PromotionCount401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

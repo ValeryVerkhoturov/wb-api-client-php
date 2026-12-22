@@ -2301,7 +2301,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsSupplyDetails|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsSupplyDetails|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
      */
     public function getV1SuppliesId($id, $is_preorder_id = false, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SuppliesId'][0])
     {
@@ -2328,7 +2328,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsSupplyDetails|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsSupplyDetails|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1SuppliesIdWithHttpInfo($id, $is_preorder_id = false, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SuppliesId'][0])
     {
@@ -2467,11 +2467,11 @@ class OrdersFbwApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -2489,7 +2489,7 @@ class OrdersFbwApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -2627,7 +2627,7 @@ class OrdersFbwApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response',
+                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2903,7 +2903,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsGoodInSupply[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsGoodInSupply[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
      */
     public function getV1SuppliesIdGoods($id, $limit = 100, $offset = 0, $is_preorder_id = false, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SuppliesIdGoods'][0])
     {
@@ -2932,7 +2932,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsGoodInSupply[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsGoodInSupply[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1SuppliesIdGoodsWithHttpInfo($id, $limit = 100, $offset = 0, $is_preorder_id = false, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SuppliesIdGoods'][0])
     {
@@ -3071,11 +3071,11 @@ class OrdersFbwApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -3093,7 +3093,7 @@ class OrdersFbwApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -3204,7 +3204,7 @@ class OrdersFbwApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response',
+                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3501,7 +3501,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsBox[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsBox[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
      */
     public function getV1SuppliesIdPackage($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SuppliesIdPackage'][0])
     {
@@ -3527,7 +3527,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsBox[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsBox[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1SuppliesIdPackageWithHttpInfo($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SuppliesIdPackage'][0])
     {
@@ -3666,11 +3666,11 @@ class OrdersFbwApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -3688,7 +3688,7 @@ class OrdersFbwApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -3799,7 +3799,7 @@ class OrdersFbwApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response',
+                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4600,7 +4600,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsTransitTariff[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsTransitTariff[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
      */
     public function getV1TransitTariffs(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1TransitTariffs'][0])
     {
@@ -4625,7 +4625,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsTransitTariff[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsTransitTariff[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1TransitTariffsWithHttpInfo(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1TransitTariffs'][0])
     {
@@ -4737,11 +4737,11 @@ class OrdersFbwApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -4759,7 +4759,7 @@ class OrdersFbwApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -4862,7 +4862,7 @@ class OrdersFbwApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response',
+                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5095,7 +5095,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsWarehousesResultItems[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsWarehousesResultItems[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
      */
     public function getV1Warehouses(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Warehouses'][0])
     {
@@ -5120,7 +5120,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsWarehousesResultItems[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsWarehousesResultItems[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1WarehousesWithHttpInfo(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Warehouses'][0])
     {
@@ -5232,11 +5232,11 @@ class OrdersFbwApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -5254,7 +5254,7 @@ class OrdersFbwApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -5357,7 +5357,7 @@ class OrdersFbwApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response',
+                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5592,7 +5592,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsOptionsResultModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsOptionsResultModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
      */
     public function postV1AcceptanceOptions($models_good, $warehouse_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1AcceptanceOptions'][0])
     {
@@ -5619,7 +5619,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsOptionsResultModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsOptionsResultModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV1AcceptanceOptionsWithHttpInfo($models_good, $warehouse_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1AcceptanceOptions'][0])
     {
@@ -5758,11 +5758,11 @@ class OrdersFbwApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -5780,7 +5780,7 @@ class OrdersFbwApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -5891,7 +5891,7 @@ class OrdersFbwApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response',
+                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7259,7 +7259,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsSupply[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsSupply[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response
      */
     public function postV1Supplies($models_supplies_filters_request, $limit = 1000, $offset = 0, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Supplies'][0])
     {
@@ -7287,7 +7287,7 @@ class OrdersFbwApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\OrdersFbw\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsSupply[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsSupply[]|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\ModelsErrorModel|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions402Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response|\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV1SuppliesWithHttpInfo($models_supplies_filters_request, $limit = 1000, $offset = 0, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Supplies'][0])
     {
@@ -7426,11 +7426,11 @@ class OrdersFbwApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -7448,7 +7448,7 @@ class OrdersFbwApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -7559,7 +7559,7 @@ class OrdersFbwApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions403Response',
+                        '\ValeryVerkhoturov\WbApiClient\OrdersFbw\Model\PostV1AcceptanceOptions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

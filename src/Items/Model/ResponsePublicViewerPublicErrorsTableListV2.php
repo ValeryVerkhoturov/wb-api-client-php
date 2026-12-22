@@ -61,7 +61,7 @@ class ResponsePublicViewerPublicErrorsTableListV2 implements ModelInterface, Arr
         'data' => '\ValeryVerkhoturov\WbApiClient\Items\Model\ModelsErrorTableListPublicRespV2',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'object'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -395,7 +395,7 @@ class ResponsePublicViewerPublicErrorsTableListV2 implements ModelInterface, Arr
     /**
      * Gets additional_errors
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -405,7 +405,7 @@ class ResponsePublicViewerPublicErrorsTableListV2 implements ModelInterface, Arr
     /**
      * Sets additional_errors
      *
-     * @param object|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

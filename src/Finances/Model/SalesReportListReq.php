@@ -287,8 +287,8 @@ class SalesReportListReq implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $this->setIfExists('date_from', $data ?? [], null);
         $this->setIfExists('date_to', $data ?? [], null);
-        $this->setIfExists('limit', $data ?? [], 1000);
-        $this->setIfExists('offset', $data ?? [], 0);
+        $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('offset', $data ?? [], null);
         $this->setIfExists('period', $data ?? [], 'weekly');
     }
 
@@ -325,10 +325,6 @@ class SalesReportListReq implements ModelInterface, ArrayAccess, \JsonSerializab
         if ($this->container['date_to'] === null) {
             $invalidProperties[] = "'date_to' can't be null";
         }
-        if (!is_null($this->container['limit']) && ($this->container['limit'] > 1000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 1000.";
-        }
-
         $allowedValues = $this->getPeriodAllowableValues();
         if (!is_null($this->container['period']) && !in_array($this->container['period'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -420,7 +416,7 @@ class SalesReportListReq implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets limit
      *
-     * @param int|null $limit Количество отчётов в ответе
+     * @param int|null $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -429,11 +425,6 @@ class SalesReportListReq implements ModelInterface, ArrayAccess, \JsonSerializab
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-
-        if (($limit > 1000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling SalesReportListReq., must be smaller than or equal to 1000.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;
@@ -452,7 +443,7 @@ class SalesReportListReq implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets offset
      *
-     * @param int|null $offset Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+     * @param int|null $offset Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      *
      * @return self
      */

@@ -453,7 +453,7 @@ class ArhiveOrderError400 implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets request_id
      *
-     * @param string|null $request_id Уникальный ID запроса
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */
@@ -480,7 +480,7 @@ class ArhiveOrderError400 implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets status
      *
-     * @param int|null $status HTTP статус-код ответа
+     * @param int|null $status HTTP статус-код
      *
      * @return self
      */

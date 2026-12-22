@@ -371,7 +371,7 @@ class PutV3StocksWarehouseIdResponse409Inner implements ModelInterface, ArrayAcc
     /**
      * Sets message
      *
-     * @param string|null $message Детали ошибки
+     * @param string|null $message Описание ошибки
      *
      * @return self
      */

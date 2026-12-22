@@ -310,7 +310,7 @@ class ApiOrdersErrorResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets code
      *
-     * @param int|null $code Код ошибки
+     * @param int|null $code Внутренний код ошибки
      *
      * @return self
      */
@@ -337,7 +337,7 @@ class ApiOrdersErrorResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets detail
      *
-     * @param string|null $detail - `NotFound` — сборочное задание не найдено
+     * @param string|null $detail Детали ошибки
      *
      * @return self
      */

@@ -412,7 +412,7 @@ class ErrorResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets origin
      *
-     * @param string|null $origin Название внутреннего сервиса
+     * @param string|null $origin ID внутреннего сервиса WB
      *
      * @return self
      */

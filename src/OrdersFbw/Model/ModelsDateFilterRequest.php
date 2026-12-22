@@ -71,8 +71,8 @@ class ModelsDateFilterRequest implements ModelInterface, ArrayAccess, \JsonSeria
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'from' => 'ISO 8601',
-        'till' => 'ISO 8601',
+        'from' => null,
+        'till' => null,
         'type' => null
     ];
 

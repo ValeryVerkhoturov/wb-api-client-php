@@ -61,7 +61,7 @@ class PostV2BarcodesResponse200 implements ModelInterface, ArrayAccess, \JsonSer
         'data' => 'string[]',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'string'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -395,7 +395,7 @@ class PostV2BarcodesResponse200 implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets additional_errors
      *
-     * @return string|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -405,7 +405,7 @@ class PostV2BarcodesResponse200 implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets additional_errors
      *
-     * @param string|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

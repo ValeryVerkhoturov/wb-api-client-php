@@ -61,7 +61,7 @@ class GetV2DirectoryVatResponse200 implements ModelInterface, ArrayAccess, \Json
         'data' => 'string[]',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'string'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -351,7 +351,7 @@ class GetV2DirectoryVatResponse200 implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets error
      *
-     * @param bool|null $error Флаг наличия ошибки
+     * @param bool|null $error Флаг ошибки
      *
      * @return self
      */
@@ -395,7 +395,7 @@ class GetV2DirectoryVatResponse200 implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets additional_errors
      *
-     * @return string|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -405,7 +405,7 @@ class GetV2DirectoryVatResponse200 implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets additional_errors
      *
-     * @param string|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

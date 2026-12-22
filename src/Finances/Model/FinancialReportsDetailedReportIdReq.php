@@ -258,7 +258,7 @@ class FinancialReportsDetailedReportIdReq implements ModelInterface, ArrayAccess
      */
     public function __construct(array $data = null)
     {
-        $this->setIfExists('limit', $data ?? [], 100000);
+        $this->setIfExists('limit', $data ?? [], null);
         $this->setIfExists('rrd_id', $data ?? [], 0);
         $this->setIfExists('fields', $data ?? [], null);
     }
@@ -290,10 +290,6 @@ class FinancialReportsDetailedReportIdReq implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
-        if (!is_null($this->container['limit']) && ($this->container['limit'] > 100000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 100000.";
-        }
-
         return $invalidProperties;
     }
 
@@ -322,7 +318,7 @@ class FinancialReportsDetailedReportIdReq implements ModelInterface, ArrayAccess
     /**
      * Sets limit
      *
-     * @param int|null $limit Количество строк в ответе
+     * @param int|null $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -331,11 +327,6 @@ class FinancialReportsDetailedReportIdReq implements ModelInterface, ArrayAccess
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-
-        if (($limit > 100000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling FinancialReportsDetailedReportIdReq., must be smaller than or equal to 100000.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;

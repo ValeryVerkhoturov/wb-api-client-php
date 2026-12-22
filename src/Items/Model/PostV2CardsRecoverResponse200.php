@@ -61,7 +61,7 @@ class PostV2CardsRecoverResponse200 implements ModelInterface, ArrayAccess, \Jso
         'data' => 'object',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'object'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -402,7 +402,7 @@ class PostV2CardsRecoverResponse200 implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets additional_errors
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -412,7 +412,7 @@ class PostV2CardsRecoverResponse200 implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets additional_errors
      *
-     * @param object|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

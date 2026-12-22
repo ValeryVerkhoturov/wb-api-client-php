@@ -310,7 +310,7 @@ class ModelsListDraftsResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets total
      *
-     * @param int|null $total Общее количество черновиков
+     * @param int|null $total Количество элементов в ответе
      *
      * @return self
      */

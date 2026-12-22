@@ -61,7 +61,7 @@ class GetV2DirectoryOkpdAllResponse200 implements ModelInterface, ArrayAccess, \
         'data' => '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2DirectoryOkpdResponse200DataInner[]',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'string'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -351,7 +351,7 @@ class GetV2DirectoryOkpdAllResponse200 implements ModelInterface, ArrayAccess, \
     /**
      * Sets error
      *
-     * @param bool|null $error Флаг наличия ошибки
+     * @param bool|null $error Флаг ошибки
      *
      * @return self
      */
@@ -378,7 +378,7 @@ class GetV2DirectoryOkpdAllResponse200 implements ModelInterface, ArrayAccess, \
     /**
      * Sets error_text
      *
-     * @param string|null $error_text Текст ошибки
+     * @param string|null $error_text Описание ошибки
      *
      * @return self
      */
@@ -395,7 +395,7 @@ class GetV2DirectoryOkpdAllResponse200 implements ModelInterface, ArrayAccess, \
     /**
      * Gets additional_errors
      *
-     * @return string|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -405,7 +405,7 @@ class GetV2DirectoryOkpdAllResponse200 implements ModelInterface, ArrayAccess, \
     /**
      * Sets additional_errors
      *
-     * @param string|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

@@ -691,7 +691,7 @@ class PostV2GetCardsTrashResponse200CardsInner implements ModelInterface, ArrayA
     /**
      * Sets created_at
      *
-     * @param string|null $created_at Date and time the item was listed
+     * @param string|null $created_at Дата и время создания
      *
      * @return self
      */

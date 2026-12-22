@@ -337,7 +337,7 @@ class GetV1Claims200Response implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets total
      *
-     * @param int|null $total Количество заявок, соответствующих параметрам запроса. Без учёта `limit` и `offset`
+     * @param int|null $total Количество элементов в ответе
      *
      * @return self
      */

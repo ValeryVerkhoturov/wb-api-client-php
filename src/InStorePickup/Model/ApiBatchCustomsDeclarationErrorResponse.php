@@ -310,7 +310,7 @@ class ApiBatchCustomsDeclarationErrorResponse implements ModelInterface, ArrayAc
     /**
      * Sets code
      *
-     * @param int|null $code Код ошибки:   - `404`   - `409`   - `400`
+     * @param int|null $code Внутренний код ошибки
      *
      * @return self
      */

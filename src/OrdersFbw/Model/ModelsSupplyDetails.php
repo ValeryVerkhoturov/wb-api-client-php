@@ -97,7 +97,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static $openAPIFormats = [
         'phone' => null,
-        'status_id' => 'int64',
+        'status_id' => null,
         'virtual_type_id' => 'int64',
         'box_type_id' => 'int64',
         'create_date' => null,
@@ -391,29 +391,6 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
         return self::$openAPIModelName;
     }
 
-    public const STATUS_ID_NUMBER_1 = 1;
-    public const STATUS_ID_NUMBER_2 = 2;
-    public const STATUS_ID_NUMBER_3 = 3;
-    public const STATUS_ID_NUMBER_4 = 4;
-    public const STATUS_ID_NUMBER_5 = 5;
-    public const STATUS_ID_NUMBER_6 = 6;
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getStatusIdAllowableValues()
-    {
-        return [
-            self::STATUS_ID_NUMBER_1,
-            self::STATUS_ID_NUMBER_2,
-            self::STATUS_ID_NUMBER_3,
-            self::STATUS_ID_NUMBER_4,
-            self::STATUS_ID_NUMBER_5,
-            self::STATUS_ID_NUMBER_6,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -487,15 +464,6 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
-        $allowedValues = $this->getStatusIdAllowableValues();
-        if (!is_null($this->container['status_id']) && !in_array($this->container['status_id'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'status_id', must be one of '%s'",
-                $this->container['status_id'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         return $invalidProperties;
     }
 
@@ -551,7 +519,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets status_id
      *
-     * @param int|null $status_id ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
+     * @param int|null $status_id status_id
      *
      * @return self
      */
@@ -559,16 +527,6 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         if (is_null($status_id)) {
             throw new \InvalidArgumentException('non-nullable status_id cannot be null');
-        }
-        $allowedValues = $this->getStatusIdAllowableValues();
-        if (!in_array($status_id, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'status_id', must be one of '%s'",
-                    $status_id,
-                    implode("', '", $allowedValues)
-                )
-            );
         }
         $this->container['status_id'] = $status_id;
 

@@ -310,7 +310,7 @@ class PostV3DbwOrdersMetaDeleteResponse200 implements ModelInterface, ArrayAcces
     /**
      * Sets request_id
      *
-     * @param string|null $request_id Уникальный ID запроса. Отображается для ответов с ошибками
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */

@@ -405,7 +405,7 @@ class Response208SetRecom implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets detail
      *
-     * @param string|null $detail Детали ответа
+     * @param string|null $detail Детали ошибки
      *
      * @return self
      */

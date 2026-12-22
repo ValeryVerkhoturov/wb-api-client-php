@@ -58,7 +58,7 @@ class ApiMetaDetailsResponse implements ModelInterface, ArrayAccess, \JsonSerial
       * @var string[]
       */
     protected static $openAPITypes = [
-        'request_id' => 'mixed',
+        'request_id' => 'string',
         'results' => '\ValeryVerkhoturov\WbApiClient\InStorePickup\Model\ApiMetaDetailsResponseResultsInner[]'
     ];
 
@@ -80,7 +80,7 @@ class ApiMetaDetailsResponse implements ModelInterface, ArrayAccess, \JsonSerial
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'request_id' => true,
+        'request_id' => false,
         'results' => false
     ];
 
@@ -300,7 +300,7 @@ class ApiMetaDetailsResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets request_id
      *
-     * @return mixed|null
+     * @return string|null
      */
     public function getRequestId()
     {
@@ -310,21 +310,14 @@ class ApiMetaDetailsResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets request_id
      *
-     * @param mixed|null $request_id Уникальный ID запроса
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */
     public function setRequestId($request_id)
     {
         if (is_null($request_id)) {
-            array_push($this->openAPINullablesSetToNull, 'request_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('request_id', $nullablesSetToNull);
-            if ($index !== false) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable request_id cannot be null');
         }
         $this->container['request_id'] = $request_id;
 

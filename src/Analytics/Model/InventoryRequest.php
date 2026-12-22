@@ -266,8 +266,8 @@ class InventoryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('nm_ids', $data ?? [], null);
         $this->setIfExists('chrt_ids', $data ?? [], null);
-        $this->setIfExists('limit', $data ?? [], 250000);
-        $this->setIfExists('offset', $data ?? [], 0);
+        $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('offset', $data ?? [], null);
     }
 
     /**
@@ -303,10 +303,6 @@ class InventoryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['nm_ids']) && (count($this->container['nm_ids']) < 0)) {
             $invalidProperties[] = "invalid value for 'nm_ids', number of items must be greater than or equal to 0.";
-        }
-
-        if (!is_null($this->container['limit']) && ($this->container['limit'] > 250000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 250000.";
         }
 
         return $invalidProperties;
@@ -398,7 +394,7 @@ class InventoryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets limit
      *
-     * @param int|null $limit Количество строк в ответе
+     * @param int|null $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -407,11 +403,6 @@ class InventoryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-
-        if (($limit > 250000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling InventoryRequest., must be smaller than or equal to 250000.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;
@@ -430,7 +421,7 @@ class InventoryRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets offset
      *
-     * @param int|null $offset Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+     * @param int|null $offset Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      *
      * @return self
      */

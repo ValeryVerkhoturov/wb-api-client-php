@@ -310,7 +310,7 @@ class ApiBatchErrorFinalPriceResponse implements ModelInterface, ArrayAccess, \J
     /**
      * Sets code
      *
-     * @param int|null $code Код ошибки:   - `404` — `NotFound`   - `400` — `StatusMismatch`   - `422` — `PriceNotCalculated`
+     * @param int|null $code Внутренний код ошибки
      *
      * @return self
      */

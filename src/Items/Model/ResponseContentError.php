@@ -58,10 +58,10 @@ class ResponseContentError implements ModelInterface, ArrayAccess, \JsonSerializ
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => 'object',
+        'data' => 'mixed',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'string'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -314,7 +314,7 @@ class ResponseContentError implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets data
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getData()
     {
@@ -324,7 +324,7 @@ class ResponseContentError implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets data
      *
-     * @param object|null $data Данные ошибки
+     * @param mixed|null $data Данные ответа
      *
      * @return self
      */
@@ -402,7 +402,7 @@ class ResponseContentError implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets additional_errors
      *
-     * @return string|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -412,7 +412,7 @@ class ResponseContentError implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets additional_errors
      *
-     * @param string|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

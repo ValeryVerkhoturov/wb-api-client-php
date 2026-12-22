@@ -351,7 +351,7 @@ class GetV1FeedbacksArchiveResponse200 implements ModelInterface, ArrayAccess, \
     /**
      * Sets error
      *
-     * @param bool|null $error Есть ли ошибка
+     * @param bool|null $error Флаг ошибки
      *
      * @return self
      */

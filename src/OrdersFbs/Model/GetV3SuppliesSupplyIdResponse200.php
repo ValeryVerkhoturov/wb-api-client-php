@@ -618,7 +618,7 @@ class GetV3SuppliesSupplyIdResponse200 implements ModelInterface, ArrayAccess, \
     /**
      * Sets created_at
      *
-     * @param string|null $created_at Дата создания поставки (RFC3339)
+     * @param string|null $created_at Дата и время создания
      *
      * @return self
      */

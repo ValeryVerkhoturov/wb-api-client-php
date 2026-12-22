@@ -58,8 +58,8 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'additional_errors' => 'string',
-        'data' => 'object',
+        'additional_errors' => 'mixed',
+        'data' => 'mixed',
         'error' => 'bool',
         'error_text' => 'string'
     ];
@@ -314,7 +314,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets additional_errors
      *
-     * @return string|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -324,7 +324,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets additional_errors
      *
-     * @param string|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */
@@ -348,7 +348,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets data
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getData()
     {
@@ -358,7 +358,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets data
      *
-     * @param object|null $data Данные ошибки
+     * @param mixed|null $data Данные ответа
      *
      * @return self
      */

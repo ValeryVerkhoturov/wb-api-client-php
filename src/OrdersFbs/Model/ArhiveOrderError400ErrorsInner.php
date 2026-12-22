@@ -344,7 +344,7 @@ class ArhiveOrderError400ErrorsInner implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets message
      *
-     * @param string|null $message Текст ошибки
+     * @param string|null $message Описание ошибки
      *
      * @return self
      */

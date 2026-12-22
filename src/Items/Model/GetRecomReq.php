@@ -271,7 +271,7 @@ class GetRecomReq implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(array $data = null)
     {
         $this->setIfExists('brand_names', $data ?? [], null);
-        $this->setIfExists('limit', $data ?? [], 20);
+        $this->setIfExists('limit', $data ?? [], null);
         $this->setIfExists('next', $data ?? [], 0);
         $this->setIfExists('search', $data ?? [], null);
         $this->setIfExists('subject_ids', $data ?? [], null);
@@ -306,14 +306,6 @@ class GetRecomReq implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['brand_names']) && (count($this->container['brand_names']) > 30)) {
             $invalidProperties[] = "invalid value for 'brand_names', number of items must be less than or equal to 30.";
-        }
-
-        if (!is_null($this->container['limit']) && ($this->container['limit'] > 5000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 5000.";
-        }
-
-        if (!is_null($this->container['limit']) && ($this->container['limit'] < 0)) {
-            $invalidProperties[] = "invalid value for 'limit', must be bigger than or equal to 0.";
         }
 
         if (!is_null($this->container['search']) && (mb_strlen($this->container['search']) > 72)) {
@@ -383,7 +375,7 @@ class GetRecomReq implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets limit
      *
-     * @param int|null $limit Количество товаров в ответе
+     * @param int|null $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -392,14 +384,6 @@ class GetRecomReq implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-
-        if (($limit > 5000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling GetRecomReq., must be smaller than or equal to 5000.');
-        }
-        if (($limit < 0)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling GetRecomReq., must be bigger than or equal to 0.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;

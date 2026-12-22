@@ -74,10 +74,10 @@ class ModelsDraftItem implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'draft_id' => null,
+        'draft_id' => 'uuid',
         'phone' => null,
-        'created_at' => 'ISO 8601',
-        'updated_at' => 'ISO 8601',
+        'created_at' => null,
+        'updated_at' => null,
         'sku_quantity' => 'int64',
         'item_quantity' => 'int64'
     ];
@@ -338,7 +338,7 @@ class ModelsDraftItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets draft_id
      *
-     * @param string|null $draft_id ID черновика
+     * @param string|null $draft_id ID черновика поставки
      *
      * @return self
      */
@@ -392,7 +392,7 @@ class ModelsDraftItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param string|null $created_at Дата и время создания черновика
+     * @param string|null $created_at Дата и время создания
      *
      * @return self
      */
@@ -419,7 +419,7 @@ class ModelsDraftItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param string|null $updated_at Дата и время последнего обновления черновика
+     * @param string|null $updated_at Дата и время обновления
      *
      * @return self
      */

@@ -60,6 +60,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static $openAPITypes = [
         'region_name' => 'string',
+        'country_name' => 'string',
         'metrics' => '\ValeryVerkhoturov\WbApiClient\Analytics\Model\TableDispatchOfficeMetrics',
         'offices' => '\ValeryVerkhoturov\WbApiClient\Analytics\Model\TableDispatchOfficeItemOfficesInner[]'
     ];
@@ -73,6 +74,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static $openAPIFormats = [
         'region_name' => null,
+        'country_name' => null,
         'metrics' => null,
         'offices' => null
     ];
@@ -84,6 +86,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static array $openAPINullables = [
         'region_name' => false,
+        'country_name' => false,
         'metrics' => false,
         'offices' => false
     ];
@@ -175,6 +178,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $attributeMap = [
         'region_name' => 'regionName',
+        'country_name' => 'countryName',
         'metrics' => 'metrics',
         'offices' => 'offices'
     ];
@@ -186,6 +190,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $setters = [
         'region_name' => 'setRegionName',
+        'country_name' => 'setCountryName',
         'metrics' => 'setMetrics',
         'offices' => 'setOffices'
     ];
@@ -197,6 +202,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $getters = [
         'region_name' => 'getRegionName',
+        'country_name' => 'getCountryName',
         'metrics' => 'getMetrics',
         'offices' => 'getOffices'
     ];
@@ -259,6 +265,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
     public function __construct(array $data = null)
     {
         $this->setIfExists('region_name', $data ?? [], null);
+        $this->setIfExists('country_name', $data ?? [], null);
         $this->setIfExists('metrics', $data ?? [], null);
         $this->setIfExists('offices', $data ?? [], null);
     }
@@ -318,7 +325,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets region_name
      *
-     * @param string|null $region_name [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+     * @param string|null $region_name [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
      *
      * @return self
      */
@@ -328,6 +335,33 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable region_name cannot be null');
         }
         $this->container['region_name'] = $region_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets country_name
+     *
+     * @return string|null
+     */
+    public function getCountryName()
+    {
+        return $this->container['country_name'];
+    }
+
+    /**
+     * Sets country_name
+     *
+     * @param string|null $country_name Страна отгрузки
+     *
+     * @return self
+     */
+    public function setCountryName($country_name)
+    {
+        if (is_null($country_name)) {
+            throw new \InvalidArgumentException('non-nullable country_name cannot be null');
+        }
+        $this->container['country_name'] = $country_name;
 
         return $this;
     }
@@ -372,7 +406,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets offices
      *
-     * @param \ValeryVerkhoturov\WbApiClient\Analytics\Model\TableDispatchOfficeItemOfficesInner[]|null $offices [Данные по складам](https://dev.wildberries.ru/release-notes?id=605)
+     * @param \ValeryVerkhoturov\WbApiClient\Analytics\Model\TableDispatchOfficeItemOfficesInner[]|null $offices [Данные по складам](https://dev.wildberries.ru/release-notes?id=628)
      *
      * @return self
      */

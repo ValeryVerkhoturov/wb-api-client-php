@@ -311,7 +311,7 @@ class ModelsOptionsResultModelResultInnerError implements ModelInterface, ArrayA
     /**
      * Sets title
      *
-     * @param string|null $title ID ошибки
+     * @param string|null $title Заголовок ошибки
      *
      * @return self
      */
@@ -338,7 +338,7 @@ class ModelsOptionsResultModelResultInnerError implements ModelInterface, ArrayA
     /**
      * Sets detail
      *
-     * @param string|null $detail Описание ошибки
+     * @param string|null $detail Детали ошибки
      *
      * @return self
      */

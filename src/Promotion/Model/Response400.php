@@ -385,7 +385,7 @@ class Response400 implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets request_id
      *
-     * @param string|null $request_id Уникальный ID запроса
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */

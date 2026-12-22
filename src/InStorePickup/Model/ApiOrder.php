@@ -560,7 +560,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param string|null $created_at Дата и время создания сборочного задания
+     * @param string|null $created_at Дата и время создания
      *
      * @return self
      */

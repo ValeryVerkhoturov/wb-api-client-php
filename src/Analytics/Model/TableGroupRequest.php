@@ -365,10 +365,6 @@ class TableGroupRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['limit'] === null) {
             $invalidProperties[] = "'limit' can't be null";
         }
-        if (($this->container['limit'] > 1000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 1000.";
-        }
-
         if ($this->container['offset'] === null) {
             $invalidProperties[] = "'offset' can't be null";
         }
@@ -670,7 +666,7 @@ class TableGroupRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets limit
      *
-     * @param int $limit Количество групп товаров в ответе
+     * @param int $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -679,11 +675,6 @@ class TableGroupRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-
-        if (($limit > 1000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling TableGroupRequest., must be smaller than or equal to 1000.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;
@@ -702,7 +693,7 @@ class TableGroupRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets offset
      *
-     * @param int $offset После какого элемента выдавать данные
+     * @param int $offset Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      *
      * @return self
      */

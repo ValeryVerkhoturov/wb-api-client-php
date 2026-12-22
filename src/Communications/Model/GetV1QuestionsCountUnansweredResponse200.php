@@ -351,7 +351,7 @@ class GetV1QuestionsCountUnansweredResponse200 implements ModelInterface, ArrayA
     /**
      * Sets error
      *
-     * @param bool|null $error Есть ли ошибка
+     * @param bool|null $error Флаг ошибки
      *
      * @return self
      */

@@ -337,7 +337,7 @@ class TableGroupRequestSt implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('skip_deleted_nm', $data ?? [], null);
         $this->setIfExists('availability_filters', $data ?? [], null);
         $this->setIfExists('order_by', $data ?? [], null);
-        $this->setIfExists('limit', $data ?? [], 100);
+        $this->setIfExists('limit', $data ?? [], null);
         $this->setIfExists('offset', $data ?? [], null);
     }
 
@@ -383,10 +383,6 @@ class TableGroupRequestSt implements ModelInterface, ArrayAccess, \JsonSerializa
         if ($this->container['order_by'] === null) {
             $invalidProperties[] = "'order_by' can't be null";
         }
-        if (!is_null($this->container['limit']) && ($this->container['limit'] > 1000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 1000.";
-        }
-
         if ($this->container['offset'] === null) {
             $invalidProperties[] = "'offset' can't be null";
         }
@@ -670,7 +666,7 @@ class TableGroupRequestSt implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets limit
      *
-     * @param int|null $limit Количество групп в ответе
+     * @param int|null $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -679,11 +675,6 @@ class TableGroupRequestSt implements ModelInterface, ArrayAccess, \JsonSerializa
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-
-        if (($limit > 1000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling TableGroupRequestSt., must be smaller than or equal to 1000.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;
@@ -702,7 +693,7 @@ class TableGroupRequestSt implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets offset
      *
-     * @param int $offset После какого элемента выдавать данные
+     * @param int $offset Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      *
      * @return self
      */

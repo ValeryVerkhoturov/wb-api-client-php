@@ -1567,7 +1567,7 @@ class ItemsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponse|\ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponseError|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response|\ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponseError|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponse|\ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponseError|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponseError|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
      */
     public function getV1Brands($subject_id, $next = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Brands'][0])
     {
@@ -1594,7 +1594,7 @@ class ItemsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponse|\ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponseError|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response|\ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponseError|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponse|\ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponseError|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\BrandsResponseError|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1BrandsWithHttpInfo($subject_id, $next = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Brands'][0])
     {
@@ -1706,11 +1706,11 @@ class ItemsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -1728,7 +1728,7 @@ class ItemsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1858,7 +1858,7 @@ class ItemsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10734,7 +10734,7 @@ class ItemsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAllResponse200|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAllResponse200|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
      */
     public function getV2ObjectAll($locale = null, $name = null, $limit = 30, $offset = 0, $parent_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV2ObjectAll'][0])
     {
@@ -10765,7 +10765,7 @@ class ItemsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAllResponse200|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAllResponse200|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV2ObjectAllWithHttpInfo($locale = null, $name = null, $limit = 30, $offset = 0, $parent_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV2ObjectAll'][0])
     {
@@ -10850,11 +10850,11 @@ class ItemsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -10872,7 +10872,7 @@ class ItemsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -10967,7 +10967,7 @@ class ItemsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -21165,7 +21165,7 @@ class ItemsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\ResponseItemList|\ValeryVerkhoturov\WbApiClient\Items\Model\ResponseBodyContentError400|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response|\ValeryVerkhoturov\WbApiClient\Items\Model\PostV2CardsUploadResponse413|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\ResponseItemList|\ValeryVerkhoturov\WbApiClient\Items\Model\ResponseBodyContentError400|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\PostV2CardsUploadResponse413|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
      */
     public function postV2CardsUpload($post_v2_cards_upload_request_inner = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2CardsUpload'][0])
     {
@@ -21192,7 +21192,7 @@ class ItemsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\ResponseItemList|\ValeryVerkhoturov\WbApiClient\Items\Model\ResponseBodyContentError400|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response|\ValeryVerkhoturov\WbApiClient\Items\Model\PostV2CardsUploadResponse413|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\ResponseItemList|\ValeryVerkhoturov\WbApiClient\Items\Model\ResponseBodyContentError400|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\PostV2CardsUploadResponse413|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV2CardsUploadWithHttpInfo($post_v2_cards_upload_request_inner = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2CardsUpload'][0])
     {
@@ -21331,11 +21331,11 @@ class ItemsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -21353,7 +21353,7 @@ class ItemsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -21491,7 +21491,7 @@ class ItemsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -21752,7 +21752,7 @@ class ItemsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\ResponseItemList|\ValeryVerkhoturov\WbApiClient\Items\Model\ResponseBodyContentError400|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response|\ValeryVerkhoturov\WbApiClient\Items\Model\PostV2CardsUploadAddResponse413|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Items\Model\ResponseItemList|\ValeryVerkhoturov\WbApiClient\Items\Model\ResponseBodyContentError400|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\PostV2CardsUploadAddResponse413|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response
      */
     public function postV2CardsUploadAdd($post_v2_cards_upload_add_request = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2CardsUploadAdd'][0])
     {
@@ -21779,7 +21779,7 @@ class ItemsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\ResponseItemList|\ValeryVerkhoturov\WbApiClient\Items\Model\ResponseBodyContentError400|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response|\ValeryVerkhoturov\WbApiClient\Items\Model\PostV2CardsUploadAddResponse413|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Items\Model\ResponseItemList|\ValeryVerkhoturov\WbApiClient\Items\Model\ResponseBodyContentError400|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2Tags402Response|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response|\ValeryVerkhoturov\WbApiClient\Items\Model\PostV2CardsUploadAddResponse413|\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV2CardsUploadAddWithHttpInfo($post_v2_cards_upload_add_request = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2CardsUploadAdd'][0])
     {
@@ -21918,11 +21918,11 @@ class ItemsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -21940,7 +21940,7 @@ class ItemsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -22078,7 +22078,7 @@ class ItemsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectAll403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Items\Model\GetV2ObjectParentAll401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -28322,7 +28322,7 @@ class ItemsApi
      *
      * Получить остатки товаров
      *
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -28350,7 +28350,7 @@ class ItemsApi
      *
      * Получить остатки товаров
      *
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -28695,7 +28695,7 @@ class ItemsApi
      *
      * Получить остатки товаров
      *
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -28726,7 +28726,7 @@ class ItemsApi
      *
      * Получить остатки товаров
      *
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -29906,7 +29906,7 @@ class ItemsApi
      *
      * Обновить остатки товаров
      *
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -29933,7 +29933,7 @@ class ItemsApi
      *
      * Обновить остатки товаров
      *
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -30055,7 +30055,7 @@ class ItemsApi
      *
      * Обновить остатки товаров
      *
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.
@@ -30086,7 +30086,7 @@ class ItemsApi
      *
      * Обновить остатки товаров
      *
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (&#x60;204&#x60;), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      *
      * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
      * if needed, use the 'variables' parameter to pass variables to the host.

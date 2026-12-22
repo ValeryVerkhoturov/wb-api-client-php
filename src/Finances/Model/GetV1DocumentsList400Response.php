@@ -59,7 +59,7 @@ class GetV1DocumentsList400Response implements ModelInterface, ArrayAccess, \Jso
       */
     protected static $openAPITypes = [
         'title' => 'string',
-        'status' => 'float',
+        'status' => 'int',
         'detail' => 'string',
         'request_id' => 'string',
         'origin' => 'string'
@@ -74,7 +74,7 @@ class GetV1DocumentsList400Response implements ModelInterface, ArrayAccess, \Jso
       */
     protected static $openAPIFormats = [
         'title' => null,
-        'status' => null,
+        'status' => 'int64',
         'detail' => null,
         'request_id' => null,
         'origin' => null
@@ -348,7 +348,7 @@ class GetV1DocumentsList400Response implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets status
      *
-     * @return float|null
+     * @return int|null
      */
     public function getStatus()
     {
@@ -358,7 +358,7 @@ class GetV1DocumentsList400Response implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets status
      *
-     * @param float|null $status HTTP статус-код
+     * @param int|null $status HTTP статус-код
      *
      * @return self
      */
@@ -385,7 +385,7 @@ class GetV1DocumentsList400Response implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets detail
      *
-     * @param string|null $detail Детализация ошибки
+     * @param string|null $detail Детали ошибки
      *
      * @return self
      */
@@ -412,7 +412,7 @@ class GetV1DocumentsList400Response implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets request_id
      *
-     * @param string|null $request_id Уникальный ID запроса
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */

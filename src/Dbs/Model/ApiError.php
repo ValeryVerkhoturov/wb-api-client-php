@@ -58,7 +58,7 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'detail' => 'object',
+        'detail' => 'string',
         'origin' => 'string',
         'request_id' => 'string',
         'title' => 'string'
@@ -314,7 +314,7 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets detail
      *
-     * @return object|null
+     * @return string|null
      */
     public function getDetail()
     {
@@ -324,7 +324,7 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets detail
      *
-     * @param object|null $detail Детали ошибки
+     * @param string|null $detail Детали ошибки
      *
      * @return self
      */
@@ -378,7 +378,7 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets request_id
      *
-     * @param string|null $request_id Уникальный ID запроса
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */

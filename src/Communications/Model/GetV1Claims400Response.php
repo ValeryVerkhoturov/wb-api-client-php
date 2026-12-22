@@ -344,7 +344,7 @@ class GetV1Claims400Response implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets detail
      *
-     * @param string|null $detail Описание ошибки
+     * @param string|null $detail Детали ошибки
      *
      * @return self
      */

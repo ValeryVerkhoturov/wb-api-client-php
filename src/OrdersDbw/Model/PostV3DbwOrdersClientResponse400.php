@@ -60,7 +60,7 @@ class PostV3DbwOrdersClientResponse400 implements ModelInterface, ArrayAccess, \
     protected static $openAPITypes = [
         'code' => 'string',
         'message' => 'string',
-        'data' => 'object',
+        'data' => 'mixed',
         'detail' => 'string',
         'origin' => 'string',
         'request_id' => 'string',
@@ -389,7 +389,7 @@ class PostV3DbwOrdersClientResponse400 implements ModelInterface, ArrayAccess, \
     /**
      * Gets data
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getData()
     {
@@ -399,7 +399,7 @@ class PostV3DbwOrdersClientResponse400 implements ModelInterface, ArrayAccess, \
     /**
      * Sets data
      *
-     * @param object|null $data Дополнительные данные ошибки
+     * @param mixed|null $data Дополнительные ошибки
      *
      * @return self
      */
@@ -494,7 +494,7 @@ class PostV3DbwOrdersClientResponse400 implements ModelInterface, ArrayAccess, \
     /**
      * Sets request_id
      *
-     * @param string|null $request_id Уникальный ID запроса
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */

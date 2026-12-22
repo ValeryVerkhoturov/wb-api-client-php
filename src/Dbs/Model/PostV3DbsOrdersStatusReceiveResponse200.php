@@ -310,7 +310,7 @@ class PostV3DbsOrdersStatusReceiveResponse200 implements ModelInterface, ArrayAc
     /**
      * Sets request_id
      *
-     * @param string|null $request_id Уникальный ID запроса
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */

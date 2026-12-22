@@ -358,7 +358,7 @@ class PatchV1QuestionsResponse200 implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets error
      *
-     * @param bool|null $error Есть ли ошибка
+     * @param bool|null $error Флаг ошибки
      *
      * @return self
      */

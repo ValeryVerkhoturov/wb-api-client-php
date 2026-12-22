@@ -67,7 +67,7 @@ class GetV1FeedbackResponse200Data implements ModelInterface, ArrayAccess, \Json
         'created_date' => 'string',
         'answer' => '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbackResponse200DataAnswer',
         'state' => 'string',
-        'product_details' => '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbackResponse200DataProductDetails',
+        'product_details' => '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails',
         'photo_links' => '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbacksResponse200DataFeedbacksInnerPhotoLinksInner[]',
         'user_name' => 'string',
         'order_status' => 'string',
@@ -739,7 +739,7 @@ class GetV1FeedbackResponse200Data implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets product_details
      *
-     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbackResponse200DataProductDetails|null
+     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails|null
      */
     public function getProductDetails()
     {
@@ -749,7 +749,7 @@ class GetV1FeedbackResponse200Data implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets product_details
      *
-     * @param \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbackResponse200DataProductDetails|null $product_details product_details
+     * @param \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails|null $product_details product_details
      *
      * @return self
      */

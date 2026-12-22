@@ -310,7 +310,7 @@ class ApiB2bClientInfoResponseErrorsInner implements ModelInterface, ArrayAccess
     /**
      * Sets code
      *
-     * @param int|null $code Код ошибки
+     * @param int|null $code Внутренний код ошибки
      *
      * @return self
      */
@@ -337,7 +337,7 @@ class ApiB2bClientInfoResponseErrorsInner implements ModelInterface, ArrayAccess
     /**
      * Sets detail
      *
-     * @param string|null $detail Описание ошибки
+     * @param string|null $detail Детали ошибки
      *
      * @return self
      */

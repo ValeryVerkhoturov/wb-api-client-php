@@ -1017,7 +1017,7 @@ class PostV2GetCardsListResponse200CardsInner implements ModelInterface, ArrayAc
     /**
      * Sets updated_at
      *
-     * @param string|null $updated_at Дата и время изменения
+     * @param string|null $updated_at Дата и время обновления
      *
      * @return self
      */

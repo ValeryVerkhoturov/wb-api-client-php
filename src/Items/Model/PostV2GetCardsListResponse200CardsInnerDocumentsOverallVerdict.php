@@ -62,7 +62,7 @@ class PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict implements 
         'is_fully_checked' => 'bool',
         'status' => 'int',
         'reason' => 'string',
-        'created_at' => 'string'
+        'created_at' => 'mixed'
     ];
 
     /**
@@ -88,7 +88,7 @@ class PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict implements 
         'is_fully_checked' => false,
         'status' => false,
         'reason' => true,
-        'created_at' => false
+        'created_at' => true
     ];
 
     /**
@@ -403,7 +403,7 @@ class PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict implements 
     /**
      * Gets created_at
      *
-     * @return string|null
+     * @return mixed|null
      */
     public function getCreatedAt()
     {
@@ -413,14 +413,21 @@ class PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict implements 
     /**
      * Sets created_at
      *
-     * @param string|null $created_at Дата и время проверки карточки товара
+     * @param mixed|null $created_at Дата и время проверки карточки товара
      *
      * @return self
      */
     public function setCreatedAt($created_at)
     {
         if (is_null($created_at)) {
-            throw new \InvalidArgumentException('non-nullable created_at cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'created_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('created_at', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['created_at'] = $created_at;
 

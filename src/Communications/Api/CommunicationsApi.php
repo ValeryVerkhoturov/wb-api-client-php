@@ -213,7 +213,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\DeleteV1PinsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\DeleteV1PinsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function deleteV1Pins($request_body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['deleteV1Pins'][0])
     {
@@ -239,7 +239,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\DeleteV1PinsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\DeleteV1PinsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteV1PinsWithHttpInfo($request_body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['deleteV1Pins'][0])
     {
@@ -378,11 +378,11 @@ class CommunicationsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -400,7 +400,7 @@ class CommunicationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -511,7 +511,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -769,7 +769,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1Claims200Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1Claims400Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1Claims200Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1Claims400Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1Claims($is_archive, $id = null, $limit = 50, $offset = 0, $nm_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Claims'][0])
     {
@@ -799,7 +799,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1Claims200Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1Claims400Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1Claims200Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1Claims400Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1ClaimsWithHttpInfo($is_archive, $id = null, $limit = 50, $offset = 0, $nm_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Claims'][0])
     {
@@ -938,11 +938,11 @@ class CommunicationsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -960,7 +960,7 @@ class CommunicationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1071,7 +1071,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1386,7 +1386,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbackResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbackResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1Feedback($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Feedback'][0])
     {
@@ -1413,7 +1413,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbackResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1FeedbackResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1FeedbackWithHttpInfo($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Feedback'][0])
     {
@@ -1525,11 +1525,11 @@ class CommunicationsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -1547,7 +1547,7 @@ class CommunicationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1677,7 +1677,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4859,7 +4859,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1Pins($state = null, $pin_on = null, $imt_id = null, $nm_id = null, $feedback_id = null, $date_from = null, $date_to = null, $next = null, $limit = 500, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Pins'][0])
     {
@@ -4893,7 +4893,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1PinsWithHttpInfo($state = null, $pin_on = null, $imt_id = null, $nm_id = null, $feedback_id = null, $date_from = null, $date_to = null, $next = null, $limit = 500, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Pins'][0])
     {
@@ -5032,11 +5032,11 @@ class CommunicationsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -5054,7 +5054,7 @@ class CommunicationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -5165,7 +5165,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5525,7 +5525,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsCountResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsCountResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1PinsCount($state = null, $pin_on = null, $imt_id = null, $nm_id = null, $feedback_id = null, $date_from = null, $date_to = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1PinsCount'][0])
     {
@@ -5557,7 +5557,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsCountResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsCountResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\RespondResultErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1PinsCountWithHttpInfo($state = null, $pin_on = null, $imt_id = null, $nm_id = null, $feedback_id = null, $date_from = null, $date_to = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1PinsCount'][0])
     {
@@ -5696,11 +5696,11 @@ class CommunicationsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -5718,7 +5718,7 @@ class CommunicationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -5829,7 +5829,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6153,7 +6153,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsLimitsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsLimitsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1PinsLimits(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1PinsLimits'][0])
     {
@@ -6178,7 +6178,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsLimitsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1PinsLimitsResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1PinsLimitsWithHttpInfo(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1PinsLimits'][0])
     {
@@ -6290,11 +6290,11 @@ class CommunicationsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -6312,7 +6312,7 @@ class CommunicationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -6415,7 +6415,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8958,7 +8958,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\ChatsResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\ChatsResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1SellerChats(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerChats'][0])
     {
@@ -8983,7 +8983,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\ChatsResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\ChatsResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1SellerChatsWithHttpInfo(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerChats'][0])
     {
@@ -9095,11 +9095,11 @@ class CommunicationsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -9117,7 +9117,7 @@ class CommunicationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -9220,7 +9220,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9454,7 +9454,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \SplFileObject|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse202|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse451
+     * @return \SplFileObject|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse202|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse451
      */
     public function getV1SellerDownloadId($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerDownloadId'][0])
     {
@@ -9480,7 +9480,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \SplFileObject|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse202|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse451, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse202|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerDownloadIdResponse451, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1SellerDownloadIdWithHttpInfo($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerDownloadId'][0])
     {
@@ -9646,11 +9646,11 @@ class CommunicationsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -9668,7 +9668,7 @@ class CommunicationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -9814,7 +9814,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10074,7 +10074,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\EventsResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerEventsResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\EventsResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerEventsResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1SellerEvents($next = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerEvents'][0])
     {
@@ -10100,7 +10100,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\EventsResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerEventsResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\EventsResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1SellerEventsResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1SellerEventsWithHttpInfo($next = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerEvents'][0])
     {
@@ -10239,11 +10239,11 @@ class CommunicationsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -10261,7 +10261,7 @@ class CommunicationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -10372,7 +10372,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10704,7 +10704,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11021,7 +11021,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11969,7 +11969,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12209,7 +12209,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksOrderReturnResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksOrderReturnResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function postV1FeedbacksOrderReturn($post_v1_feedbacks_order_return_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1FeedbacksOrderReturn'][0])
     {
@@ -12236,7 +12236,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksOrderReturnResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksOrderReturnResponse200|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\ResponseFeedbackQuestionErr|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV1FeedbacksOrderReturnWithHttpInfo($post_v1_feedbacks_order_return_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1FeedbacksOrderReturn'][0])
     {
@@ -12375,11 +12375,11 @@ class CommunicationsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -12397,7 +12397,7 @@ class CommunicationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -12535,7 +12535,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13355,7 +13355,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\MessageResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1SellerMessageResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \ValeryVerkhoturov\WbApiClient\Communications\Model\MessageResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1SellerMessageResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function postV1SellerMessage($reply_sign, $message = null, $file = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1SellerMessage'][0])
     {
@@ -13383,7 +13383,7 @@ class CommunicationsApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\MessageResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1SellerMessageResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\Communications\Model\MessageResponse|\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1SellerMessageResponse400|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions402Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response|\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV1SellerMessageWithHttpInfo($reply_sign, $message = null, $file = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1SellerMessage'][0])
     {
@@ -13522,11 +13522,11 @@ class CommunicationsApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -13544,7 +13544,7 @@ class CommunicationsApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -13655,7 +13655,7 @@ class CommunicationsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\ValeryVerkhoturov\WbApiClient\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

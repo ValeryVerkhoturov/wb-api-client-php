@@ -504,7 +504,7 @@ class GeneralApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\General\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ValeryVerkhoturov\WbApiClient\General\Model\GetPingResponse200|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing403Response|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response
+     * @return \ValeryVerkhoturov\WbApiClient\General\Model\GetPingResponse200|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response
      */
     public function getPing(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPing'][0])
     {
@@ -546,7 +546,7 @@ class GeneralApi
      *
      * @throws \ValeryVerkhoturov\WbApiClient\General\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ValeryVerkhoturov\WbApiClient\General\Model\GetPingResponse200|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing403Response|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ValeryVerkhoturov\WbApiClient\General\Model\GetPingResponse200|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response|\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getPingWithHttpInfo(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getPing'][0])
     {
@@ -631,11 +631,11 @@ class GeneralApi
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\ValeryVerkhoturov\WbApiClient\General\Model\GetPing403Response' === '\SplFileObject') {
+                    if ('\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ValeryVerkhoturov\WbApiClient\General\Model\GetPing403Response' !== 'string') {
+                        if ('\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -653,7 +653,7 @@ class GeneralApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\General\Model\GetPing403Response', []),
+                        ObjectSerializer::deserialize($content, '\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -748,7 +748,7 @@ class GeneralApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ValeryVerkhoturov\WbApiClient\General\Model\GetPing403Response',
+                        '\ValeryVerkhoturov\WbApiClient\General\Model\GetPing401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

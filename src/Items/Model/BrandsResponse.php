@@ -371,7 +371,7 @@ class BrandsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets total
      *
-     * @param int|null $total Общее количество брендов предмета
+     * @param int|null $total Количество элементов в ответе
      *
      * @return self
      */
