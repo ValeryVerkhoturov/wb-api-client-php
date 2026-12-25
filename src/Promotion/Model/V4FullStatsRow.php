@@ -692,7 +692,7 @@ class V4FullStatsRow implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets sum
      *
-     * @param float|null $sum Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`
+     * @param float|null $sum Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`. Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd)
      *
      * @return self
      */

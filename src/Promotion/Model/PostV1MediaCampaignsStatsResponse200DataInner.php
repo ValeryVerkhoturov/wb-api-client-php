@@ -522,7 +522,7 @@ class PostV1MediaCampaignsStatsResponse200DataInner implements ModelInterface, A
     /**
      * Sets sum
      *
-     * @param string|null $sum Затраты, ₽
+     * @param string|null $sum Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽
      *
      * @return self
      */
