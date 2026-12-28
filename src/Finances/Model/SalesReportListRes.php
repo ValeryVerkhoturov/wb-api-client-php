@@ -79,6 +79,7 @@ class SalesReportListRes implements ModelInterface, ArrayAccess, \JsonSerializab
         'cashback_discount_sum' => 'string',
         'cashback_commission_change_sum' => 'string',
         'payment_schedule' => 'string',
+        'agency_vat_sum' => 'string',
         'bank_payment_sum' => 'string'
     ];
 
@@ -110,6 +111,7 @@ class SalesReportListRes implements ModelInterface, ArrayAccess, \JsonSerializab
         'cashback_discount_sum' => null,
         'cashback_commission_change_sum' => null,
         'payment_schedule' => null,
+        'agency_vat_sum' => null,
         'bank_payment_sum' => null
     ];
 
@@ -139,6 +141,7 @@ class SalesReportListRes implements ModelInterface, ArrayAccess, \JsonSerializab
         'cashback_discount_sum' => false,
         'cashback_commission_change_sum' => false,
         'payment_schedule' => false,
+        'agency_vat_sum' => false,
         'bank_payment_sum' => false
     ];
 
@@ -248,6 +251,7 @@ class SalesReportListRes implements ModelInterface, ArrayAccess, \JsonSerializab
         'cashback_discount_sum' => 'cashbackDiscountSum',
         'cashback_commission_change_sum' => 'cashbackCommissionChangeSum',
         'payment_schedule' => 'paymentSchedule',
+        'agency_vat_sum' => 'agencyVatSum',
         'bank_payment_sum' => 'bankPaymentSum'
     ];
 
@@ -277,6 +281,7 @@ class SalesReportListRes implements ModelInterface, ArrayAccess, \JsonSerializab
         'cashback_discount_sum' => 'setCashbackDiscountSum',
         'cashback_commission_change_sum' => 'setCashbackCommissionChangeSum',
         'payment_schedule' => 'setPaymentSchedule',
+        'agency_vat_sum' => 'setAgencyVatSum',
         'bank_payment_sum' => 'setBankPaymentSum'
     ];
 
@@ -306,6 +311,7 @@ class SalesReportListRes implements ModelInterface, ArrayAccess, \JsonSerializab
         'cashback_discount_sum' => 'getCashbackDiscountSum',
         'cashback_commission_change_sum' => 'getCashbackCommissionChangeSum',
         'payment_schedule' => 'getPaymentSchedule',
+        'agency_vat_sum' => 'getAgencyVatSum',
         'bank_payment_sum' => 'getBankPaymentSum'
     ];
 
@@ -401,6 +407,7 @@ class SalesReportListRes implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('cashback_discount_sum', $data ?? [], null);
         $this->setIfExists('cashback_commission_change_sum', $data ?? [], null);
         $this->setIfExists('payment_schedule', $data ?? [], null);
+        $this->setIfExists('agency_vat_sum', $data ?? [], null);
         $this->setIfExists('bank_payment_sum', $data ?? [], null);
     }
 
@@ -630,7 +637,7 @@ class SalesReportListRes implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets report_type
      *
-     * @param int|null $report_type Тип отчёта:   - `1` — основной   - `2` — по выкупам
+     * @param int|null $report_type Тип отчёта:   - `1` — основной   - `2` — по выкупам
      *
      * @return self
      */
@@ -802,7 +809,7 @@ class SalesReportListRes implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets paid_acceptance_sum
      *
-     * @param string|null $paid_acceptance_sum Стоимость операций при приёмке
+     * @param string|null $paid_acceptance_sum Стоимость обработки товара
      *
      * @return self
      */
@@ -937,7 +944,7 @@ class SalesReportListRes implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets cashback_discount_sum
      *
-     * @param string|null $cashback_discount_sum Компенсация скидки по программе лояльности
+     * @param string|null $cashback_discount_sum В том числе Компенсация скидки по программе лояльности
      *
      * @return self
      */
@@ -1001,6 +1008,33 @@ class SalesReportListRes implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable payment_schedule cannot be null');
         }
         $this->container['payment_schedule'] = $payment_schedule;
+
+        return $this;
+    }
+
+    /**
+     * Gets agency_vat_sum
+     *
+     * @return string|null
+     */
+    public function getAgencyVatSum()
+    {
+        return $this->container['agency_vat_sum'];
+    }
+
+    /**
+     * Sets agency_vat_sum
+     *
+     * @param string|null $agency_vat_sum Удержание Агентского НДС
+     *
+     * @return self
+     */
+    public function setAgencyVatSum($agency_vat_sum)
+    {
+        if (is_null($agency_vat_sum)) {
+            throw new \InvalidArgumentException('non-nullable agency_vat_sum cannot be null');
+        }
+        $this->container['agency_vat_sum'] = $agency_vat_sum;
 
         return $this;
     }
